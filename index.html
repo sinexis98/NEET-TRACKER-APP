@@ -11,71 +11,166 @@
     <!-- Onboarding Section -->
     <div id="onboarding" class="onboarding-container">
         <div class="onboarding-content">
-            <h1>Welcome to NEET PG Study Planner</h1>
-            <p>Your complete preparation companion for NEET PG 2026</p>
+            <div class="onboarding-header">
+                <h1>🩺 NEET PG Study Planner</h1>
+                <p>Your complete preparation companion for NEET PG success</p>
+            </div>
             
-            <div id="step1" class="onboarding-step active">
-                <h2>Select Your Study Profile</h2>
-                <div class="user-type-grid">
-                    <div class="user-type-card" data-type="full-time">
-                        <h3>Full-Time Student</h3>
-                        <p>10-15 hours daily</p>
-                        <span>Dedicated prep time</span>
+            <!-- Step Indicators -->
+            <div class="step-indicators">
+                <div class="step-indicator active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-text">Profile</span>
+                </div>
+                <div class="step-indicator" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Hours</span>
+                </div>
+                <div class="step-indicator" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Goals</span>
+                </div>
+                <div class="step-indicator" data-step="4">
+                    <span class="step-number">4</span>
+                    <span class="step-text">Summary</span>
+                </div>
+            </div>
+            
+            <!-- Onboarding Steps -->
+            <div class="onboarding-steps">
+                <!-- Step 1: Profile Selection -->
+                <div id="step1" class="onboarding-step active">
+                    <h2>Select Your Study Profile</h2>
+                    <p>Choose the profile that best describes your preparation approach</p>
+                    <div class="user-type-grid">
+                        <div class="user-type-card" data-type="full-time">
+                            <div class="card-icon">🎓</div>
+                            <h3>Full-Time Student</h3>
+                            <p class="card-hours">10-15 hours daily</p>
+                            <span class="card-description">Dedicated preparation time</span>
+                        </div>
+                        <div class="user-type-card" data-type="working">
+                            <div class="card-icon">👨‍⚕️</div>
+                            <h3>Working Professional</h3>
+                            <p class="card-hours">6-10 hours daily</p>
+                            <span class="card-description">Balanced approach</span>
+                        </div>
+                        <div class="user-type-card" data-type="intensive">
+                            <div class="card-icon">🔥</div>
+                            <h3>Intensive Preparation</h3>
+                            <p class="card-hours">12-16 hours daily</p>
+                            <span class="card-description">Maximum dedication</span>
+                        </div>
+                        <div class="user-type-card" data-type="part-time">
+                            <div class="card-icon">⏰</div>
+                            <h3>Part-Time Preparation</h3>
+                            <p class="card-hours">4-8 hours daily</p>
+                            <span class="card-description">Flexible schedule</span>
+                        </div>
                     </div>
-                    <div class="user-type-card" data-type="working">
-                        <h3>Working Professional</h3>
-                        <p>6-10 hours daily</p>
-                        <span>Balanced approach</span>
+                </div>
+
+                <!-- Step 2: Study Hours -->
+                <div id="step2" class="onboarding-step">
+                    <h2>Set Your Daily Study Hours</h2>
+                    <p>Customize your daily study time based on your schedule</p>
+                    <div class="study-hours-container">
+                        <div class="hours-display">
+                            <span id="hoursDisplay">10</span>
+                            <span class="hours-text">hours per day</span>
+                        </div>
+                        <div class="hours-slider-container">
+                            <label for="studyHours" class="slider-label">Daily Study Hours</label>
+                            <input type="range" id="studyHours" min="4" max="16" value="10" class="hours-slider">
+                            <div class="slider-labels">
+                                <span>4h</span>
+                                <span>8h</span>
+                                <span>12h</span>
+                                <span>16h</span>
+                            </div>
+                        </div>
+                        <div class="hours-recommendation" id="hoursRecommendation">
+                            Perfect for consistent daily progress
+                        </div>
                     </div>
-                    <div class="user-type-card" data-type="intensive">
-                        <h3>Intensive Preparation</h3>
-                        <p>12-16 hours daily</p>
-                        <span>Maximum dedication</span>
+                </div>
+
+                <!-- Step 3: Goals -->
+                <div id="step3" class="onboarding-step">
+                    <h2>Set Your Goals</h2>
+                    <p>Define your target rank and exam date for personalized planning</p>
+                    <div class="goals-form">
+                        <div class="form-group">
+                            <label for="targetRank" class="form-label">
+                                <span class="label-icon">🎯</span>
+                                Target Rank
+                            </label>
+                            <input type="number" id="targetRank" placeholder="e.g., 1000" class="form-control" min="1" max="100000">
+                            <div class="input-hint">Enter your desired rank (1-100000)</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="examDate" class="form-label">
+                                <span class="label-icon">📅</span>
+                                Exam Date
+                            </label>
+                            <input type="date" id="examDate" class="form-control">
+                            <div class="input-hint">Select your NEET PG exam date</div>
+                        </div>
                     </div>
-                    <div class="user-type-card" data-type="part-time">
-                        <h3>Part-Time Preparation</h3>
-                        <p>6-8 hours daily</p>
-                        <span>Flexible schedule</span>
+                </div>
+
+                <!-- Step 4: Summary -->
+                <div id="step4" class="onboarding-step">
+                    <h2>Setup Complete!</h2>
+                    <p>Review your configuration and start your NEET PG journey</p>
+                    <div class="setup-summary">
+                        <div class="summary-card">
+                            <h3>Your Study Plan</h3>
+                            <div class="summary-item">
+                                <span class="summary-label">Profile:</span>
+                                <span class="summary-value" id="summaryProfile">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Daily Hours:</span>
+                                <span class="summary-value" id="summaryHours">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Target Rank:</span>
+                                <span class="summary-value" id="summaryRank">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Exam Date:</span>
+                                <span class="summary-value" id="summaryDate">-</span>
+                            </div>
+                        </div>
+                        <div class="success-message">
+                            <div class="success-icon">✅</div>
+                            <h4>Ready to Begin!</h4>
+                            <p>Your personalized study plan is configured and ready to help you achieve your NEET PG goals.</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div id="step2" class="onboarding-step">
-                <h2>Set Your Daily Study Hours</h2>
-                <div class="study-hours-selector">
-                    <label for="studyHours">Daily Study Hours:</label>
-                    <input type="range" id="studyHours" min="6" max="16" value="10">
-                    <span id="hoursDisplay">10 hours</span>
-                </div>
-            </div>
-
-            <div id="step3" class="onboarding-step">
-                <h2>Current Preparation Level</h2>
-                <div class="prep-level-options">
-                    <button class="prep-level-btn" data-level="beginner">Beginner</button>
-                    <button class="prep-level-btn" data-level="intermediate">Intermediate</button>
-                    <button class="prep-level-btn" data-level="advanced">Advanced</button>
-                </div>
-            </div>
-
-            <div id="step4" class="onboarding-step">
-                <h2>Set Your Goals</h2>
-                <div class="goals-form">
-                    <div class="form-group">
-                        <label for="targetRank">Target Rank:</label>
-                        <input type="number" id="targetRank" placeholder="e.g., 1000" class="form-control">
-                    </div>
-                    <div class="form-group">
-                        <label for="examDate">Exam Date:</label>
-                        <input type="date" id="examDate" class="form-control">
-                    </div>
-                </div>
-            </div>
-
+            <!-- Navigation Buttons -->
             <div class="onboarding-navigation">
-                <button id="prevBtn" class="btn btn--secondary" disabled>Previous</button>
-                <button id="nextBtn" class="btn btn--primary">Next</button>
-                <button id="completeBtn" class="btn btn--primary hidden">Start Your Journey</button>
+                <button id="prevBtn" class="btn btn--secondary" disabled>
+                    <span>← Previous</span>
+                </button>
+                <div class="nav-center">
+                    <div class="progress-dots">
+                        <div class="progress-dot active"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
+                    </div>
+                </div>
+                <button id="nextBtn" class="btn btn--primary" disabled>
+                    <span>Next →</span>
+                </button>
+                <button id="completeBtn" class="btn btn--primary" style="display: none;" disabled>
+                    <span>🚀 Start My Journey</span>
+                </button>
             </div>
         </div>
     </div>
@@ -103,104 +198,112 @@
                 <span class="nav-icon">📅</span>
                 <span>Planner</span>
             </button>
-            <button class="nav-item" data-section="subjects">
-                <span class="nav-icon">📚</span>
-                <span>Subjects</span>
-            </button>
             <button class="nav-item" data-section="mcq">
                 <span class="nav-icon">❓</span>
                 <span>MCQ</span>
             </button>
-            <button class="nav-item" data-section="analytics">
-                <span class="nav-icon">📈</span>
-                <span>Analytics</span>
+            <button class="nav-item" data-section="mocks">
+                <span class="nav-icon">📝</span>
+                <span>Mocks</span>
+            </button>
+            <button class="nav-item" data-section="subjects">
+                <span class="nav-icon">📚</span>
+                <span>Subjects</span>
             </button>
         </nav>
 
-        <!-- Dashboard Section -->
+        <!-- Main Content -->
         <main class="app-content">
+            <!-- Dashboard Section -->
             <section id="dashboard" class="content-section active">
                 <div class="dashboard-grid">
                     <div class="dashboard-card welcome-card">
-                        <h2>Good afternoon! 👋</h2>
-                        <p>Ready for another productive study session?</p>
+                        <h2>Ready to excel in NEET PG? 🚀</h2>
+                        <p>Track your daily progress and stay motivated with your personalized study companion!</p>
                         <div class="current-phase">
-                            <span class="phase-badge">Month 1: Foundation Phase 1</span>
+                            <span class="phase-badge" id="currentPhase">Month 1: Foundation Phase 1</span>
                         </div>
                     </div>
 
                     <div class="dashboard-card progress-card">
                         <h3>Today's Progress</h3>
-                        <div class="progress-item">
-                            <span>Study Hours</span>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 40%"></div>
+                        <div class="progress-summary" id="todayProgress">
+                            <div class="progress-item">
+                                <span class="progress-label">Study Time:</span>
+                                <span class="progress-value" id="todayStudyTime">0 mins</span>
                             </div>
-                            <span>4/10h</span>
-                        </div>
-                        <div class="progress-item">
-                            <span>MCQ Practice</span>
-                            <div class="progress-bar">
-                                <div class="progress-fill" style="width: 60%"></div>
+                            <div class="progress-item">
+                                <span class="progress-label">MCQs Solved:</span>
+                                <span class="progress-value" id="todayMCQs">0</span>
                             </div>
-                            <span>60/100</span>
+                            <div class="progress-item">
+                                <span class="progress-label">Sessions:</span>
+                                <span class="progress-value" id="todaySessions">0</span>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="dashboard-card schedule-card">
-                        <h3>Today's Schedule</h3>
-                        <div class="schedule-item">
-                            <span class="time">9:00 AM - 11:00 AM</span>
-                            <span class="subject">General Medicine</span>
-                            <button class="btn btn--sm btn--primary">Start</button>
-                        </div>
-                        <div class="schedule-item">
-                            <span class="time">2:00 PM - 4:00 PM</span>
-                            <span class="subject">MCQ Practice</span>
-                            <button class="btn btn--sm btn--outline">Pending</button>
-                        </div>
-                        <div class="schedule-item completed">
-                            <span class="time">6:00 PM - 8:00 PM</span>
-                            <span class="subject">Pathology Review</span>
-                            <span class="status status--success">Completed</span>
+                        <div class="quick-actions">
+                            <button class="btn btn--primary btn--sm" onclick="startQuickSession()">Quick Study Session</button>
+                            <button class="btn btn--outline btn--sm" onclick="quickMCQEntry()">Log MCQs</button>
                         </div>
                     </div>
 
                     <div class="dashboard-card stats-card">
-                        <h3>Quick Stats</h3>
+                        <h3>Your Progress Stats</h3>
                         <div class="stats-grid">
                             <div class="stat-item">
-                                <span class="stat-value">12</span>
-                                <span class="stat-label">Study Streak</span>
+                                <span class="stat-value" id="studyStreak">0</span>
+                                <span class="stat-label">Study Streak (Days)</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">78%</span>
+                                <span class="stat-value" id="overallAccuracy">0%</span>
                                 <span class="stat-label">MCQ Accuracy</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">156</span>
+                                <span class="stat-value" id="totalHours">0</span>
                                 <span class="stat-label">Hours Studied</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-value">3.2k</span>
+                                <span class="stat-value" id="totalMCQs">0</span>
                                 <span class="stat-label">MCQs Solved</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="dashboard-card achievements-card">
-                        <h3>Recent Achievements 🏆</h3>
-                        <div class="achievement-item">
-                            <span class="achievement-icon">🔥</span>
-                            <span>10-day study streak!</span>
+                    <div class="dashboard-card schedule-card">
+                        <h3>Study Sessions</h3>
+                        <div class="session-controls">
+                            <select id="sessionSubject" class="form-control">
+                                <option value="">Select Subject</option>
+                                <option value="General Medicine">General Medicine</option>
+                                <option value="Surgery">Surgery</option>
+                                <option value="Pathology">Pathology</option>
+                                <option value="Pharmacology">Pharmacology</option>
+                                <option value="OBGYN">OBGYN</option>
+                                <option value="Microbiology">Microbiology</option>
+                                <option value="PSM">PSM</option>
+                                <option value="Anatomy">Anatomy</option>
+                                <option value="Physiology">Physiology</option>
+                                <option value="Biochemistry">Biochemistry</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="ENT">ENT</option>
+                                <option value="Ophthalmology">Ophthalmology</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Anesthesia">Anesthesia</option>
+                                <option value="Radiology">Radiology</option>
+                                <option value="Psychiatry">Psychiatry</option>
+                                <option value="Forensic Medicine">Forensic Medicine</option>
+                            </select>
+                            <div class="session-buttons">
+                                <button id="startSessionBtn" class="btn btn--primary" onclick="startStudySession()">Start Session</button>
+                                <button id="stopSessionBtn" class="btn btn--secondary hidden" onclick="stopStudySession()">End Session</button>
+                            </div>
                         </div>
-                        <div class="achievement-item">
-                            <span class="achievement-icon">🎯</span>
-                            <span>80%+ accuracy in Medicine</span>
-                        </div>
-                        <div class="achievement-item">
-                            <span class="achievement-icon">📚</span>
-                            <span>Completed General Medicine</span>
+                        <div id="activeSession" class="active-session hidden">
+                            <div class="session-info">
+                                <span class="session-subject" id="activeSubject"></span>
+                                <span class="session-timer" id="sessionTimer">00:00</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -209,7 +312,7 @@
             <!-- Study Planner Section -->
             <section id="planner" class="content-section">
                 <div class="planner-header">
-                    <h2>9-Month Study Plan</h2>
+                    <h2>9-Month Study Framework</h2>
                     <div class="planner-controls">
                         <button class="btn btn--outline btn--sm" id="calendarViewBtn">Calendar View</button>
                         <button class="btn btn--primary btn--sm" id="monthlyViewBtn">Monthly View</button>
@@ -234,6 +337,203 @@
                 </div>
             </section>
 
+            <!-- MCQ Practice Section -->
+            <section id="mcq" class="content-section">
+                <h2>MCQ Practice Tracker</h2>
+                
+                <!-- MCQ Input Form -->
+                <div class="mcq-input-card card">
+                    <div class="card__body">
+                        <h3>Log MCQ Session</h3>
+                        <form id="mcqForm" class="mcq-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="mcqSubject">Subject</label>
+                                    <select id="mcqSubject" class="form-control" required>
+                                        <option value="">Select Subject</option>
+                                        <option value="General Medicine">General Medicine</option>
+                                        <option value="Surgery">Surgery</option>
+                                        <option value="Pathology">Pathology</option>
+                                        <option value="Pharmacology">Pharmacology</option>
+                                        <option value="OBGYN">OBGYN</option>
+                                        <option value="Microbiology">Microbiology</option>
+                                        <option value="PSM">PSM</option>
+                                        <option value="Anatomy">Anatomy</option>
+                                        <option value="Physiology">Physiology</option>
+                                        <option value="Biochemistry">Biochemistry</option>
+                                        <option value="Pediatrics">Pediatrics</option>
+                                        <option value="ENT">ENT</option>
+                                        <option value="Ophthalmology">Ophthalmology</option>
+                                        <option value="Dermatology">Dermatology</option>
+                                        <option value="Orthopedics">Orthopedics</option>
+                                        <option value="Anesthesia">Anesthesia</option>
+                                        <option value="Radiology">Radiology</option>
+                                        <option value="Psychiatry">Psychiatry</option>
+                                        <option value="Forensic Medicine">Forensic Medicine</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="mcqTotal">Questions Attempted</label>
+                                    <input type="number" id="mcqTotal" class="form-control" min="1" max="999" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="mcqCorrect">Correct Answers</label>
+                                    <input type="number" id="mcqCorrect" class="form-control" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="mcqDate">Date</label>
+                                    <input type="date" id="mcqDate" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary btn--full-width">Log MCQ Session</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- MCQ Statistics -->
+                <div class="mcq-stats-grid">
+                    <div class="mcq-stats-card card">
+                        <div class="card__body">
+                            <h3>Overall MCQ Stats</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mcqTotalQuestions">0</span>
+                                    <span class="stat-label">Total Questions</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mcqOverallAccuracy">0%</span>
+                                    <span class="stat-label">Overall Accuracy</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mcqSessions">0</span>
+                                    <span class="stat-label">Sessions</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mcqAvgDaily">0</span>
+                                    <span class="stat-label">Daily Average</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mcq-weak-areas-card card">
+                        <div class="card__body">
+                            <h3>Weak Areas</h3>
+                            <div id="weakAreas" class="weak-areas-list">
+                                <p>Complete MCQ sessions to identify weak areas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MCQ History -->
+                <div class="mcq-history-card card">
+                    <div class="card__body">
+                        <h3>Recent MCQ Sessions</h3>
+                        <div id="mcqHistory" class="mcq-history-list">
+                            <p>No MCQ sessions recorded yet. Start practicing to see your history!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mock Tests Section -->
+            <section id="mocks" class="content-section">
+                <h2>Mock Test Tracker</h2>
+                
+                <!-- Mock Test Input Form -->
+                <div class="mock-input-card card">
+                    <div class="card__body">
+                        <h3>Log Mock Test</h3>
+                        <form id="mockForm" class="mock-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="mockName">Test Name</label>
+                                    <input type="text" id="mockName" class="form-control" placeholder="e.g., Mock Test #1, Grand Test #5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="mockTotal">Total Questions</label>
+                                    <input type="number" id="mockTotal" class="form-control" value="200" min="1" max="500" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="mockCorrect">Correct Answers</label>
+                                    <input type="number" id="mockCorrect" class="form-control" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="mockPercentile">Percentile (Optional)</label>
+                                    <input type="number" id="mockPercentile" class="form-control" min="0" max="100" step="0.01">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="mockDate">Test Date</label>
+                                    <input type="date" id="mockDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="mockRank">Rank (Optional)</label>
+                                    <input type="number" id="mockRank" class="form-control" min="1">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn--primary btn--full-width">Log Mock Test</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Mock Test Statistics -->
+                <div class="mock-stats-grid">
+                    <div class="mock-stats-card card">
+                        <div class="card__body">
+                            <h3>Mock Test Performance</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mockTestsTaken">0</span>
+                                    <span class="stat-label">Tests Taken</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mockAvgScore">0%</span>
+                                    <span class="stat-label">Average Score</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mockBestScore">0%</span>
+                                    <span class="stat-label">Best Score</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="mockBestPercentile">0</span>
+                                    <span class="stat-label">Best Percentile</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mock-chart-card card">
+                        <div class="card__body">
+                            <h3>Score Trend</h3>
+                            <div class="chart-container" style="position: relative; height: 200px;">
+                                <canvas id="mockChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mock Test History -->
+                <div class="mock-history-card card">
+                    <div class="card__body">
+                        <h3>Mock Test History</h3>
+                        <div id="mockHistory" class="mock-history-list">
+                            <p>No mock tests recorded yet. Take your first mock test and log it here!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Subjects Section -->
             <section id="subjects" class="content-section">
                 <h2>Subject Management</h2>
@@ -248,123 +548,7 @@
                     <!-- Subjects will be populated by JavaScript -->
                 </div>
             </section>
-
-            <!-- MCQ Practice Section -->
-            <section id="mcq" class="content-section">
-                <h2>MCQ Practice Tracker</h2>
-                <div class="mcq-dashboard">
-                    <div class="mcq-stats-card">
-                        <h3>Today's Target</h3>
-                        <div class="mcq-progress">
-                            <div class="circular-progress">
-                                <svg width="120" height="120">
-                                    <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-bg-1)" stroke-width="8"/>
-                                    <circle cx="60" cy="60" r="50" fill="none" stroke="var(--color-primary)" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="125.6"/>
-                                </svg>
-                                <div class="progress-text">
-                                    <span class="current">60</span>
-                                    <span class="total">/100</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mcq-practice-card">
-                        <h3>Quick Practice</h3>
-                        <div class="practice-options">
-                            <button class="btn btn--primary practice-btn" data-subject="medicine">General Medicine (20)</button>
-                            <button class="btn btn--outline practice-btn" data-subject="surgery">Surgery (15)</button>
-                            <button class="btn btn--outline practice-btn" data-subject="pathology">Pathology (25)</button>
-                            <button class="btn btn--outline practice-btn" data-subject="mixed">Mixed Practice (50)</button>
-                        </div>
-                    </div>
-
-                    <div class="mcq-accuracy-card">
-                        <h3>Weekly Accuracy Trend</h3>
-                        <div class="chart-container" style="position: relative; height: 200px;">
-                            <canvas id="accuracyChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Analytics Section -->
-            <section id="analytics" class="content-section">
-                <h2>Progress Analytics</h2>
-                <div class="analytics-dashboard">
-                    <div class="analytics-card">
-                        <h3>Study Hours Trend</h3>
-                        <div class="chart-container" style="position: relative; height: 300px;">
-                            <canvas id="studyHoursChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="analytics-card">
-                        <h3>Subject-wise Performance</h3>
-                        <div class="chart-container" style="position: relative; height: 300px;">
-                            <canvas id="subjectPerformanceChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="analytics-card">
-                        <h3>Mock Test Progress</h3>
-                        <div class="chart-container" style="position: relative; height: 300px;">
-                            <canvas id="mockTestChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="analytics-card performance-summary">
-                        <h3>Performance Summary</h3>
-                        <div class="summary-item">
-                            <span>Total Study Hours</span>
-                            <span class="summary-value">156 hours</span>
-                        </div>
-                        <div class="summary-item">
-                            <span>Average Daily Hours</span>
-                            <span class="summary-value">8.2 hours</span>
-                        </div>
-                        <div class="summary-item">
-                            <span>MCQ Accuracy</span>
-                            <span class="summary-value">78.4%</span>
-                        </div>
-                        <div class="summary-item">
-                            <span>Mock Test Average</span>
-                            <span class="summary-value">142/200</span>
-                        </div>
-                        <div class="summary-item">
-                            <span>Current Percentile</span>
-                            <span class="summary-value">85th</span>
-                        </div>
-                        <div class="summary-item">
-                            <span>Predicted Rank</span>
-                            <span class="summary-value">2,500-3,000</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
         </main>
-
-        <!-- Study Timer Modal -->
-        <div id="timerModal" class="modal hidden">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 id="timerSubject">Study Session</h3>
-                    <button class="close-btn" onclick="closeTimer()">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div class="timer-display">
-                        <div class="timer-circle">
-                            <span id="timerText">00:00</span>
-                        </div>
-                    </div>
-                    <div class="timer-controls">
-                        <button id="startPauseBtn" class="btn btn--primary">Start</button>
-                        <button id="resetBtn" class="btn btn--outline">Reset</button>
-                        <button id="completeSessionBtn" class="btn btn--success">Complete Session</button>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <!-- Settings Modal -->
         <div id="settingsModal" class="modal hidden">
@@ -378,7 +562,7 @@
                         <h4>Study Preferences</h4>
                         <div class="form-group">
                             <label for="dailyHours">Daily Study Hours:</label>
-                            <input type="range" id="dailyHours" min="6" max="16" value="10">
+                            <input type="range" id="dailyHours" min="4" max="16" value="10">
                             <span id="dailyHoursDisplay">10 hours</span>
                         </div>
                         <div class="form-group">
@@ -406,6 +590,57 @@
                         <button class="btn btn--primary" onclick="saveSettings()">Save Changes</button>
                         <button class="btn btn--outline" onclick="resetToDefaults()">Reset to Defaults</button>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Time Entry Modal -->
+        <div id="manualTimeModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Log Study Session</h3>
+                    <button class="close-btn" onclick="closeManualTimeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="manualTimeForm">
+                        <div class="form-group">
+                            <label class="form-label" for="manualSubject">Subject</label>
+                            <select id="manualSubject" class="form-control" required>
+                                <option value="">Select Subject</option>
+                                <option value="General Medicine">General Medicine</option>
+                                <option value="Surgery">Surgery</option>
+                                <option value="Pathology">Pathology</option>
+                                <option value="Pharmacology">Pharmacology</option>
+                                <option value="OBGYN">OBGYN</option>
+                                <option value="Microbiology">Microbiology</option>
+                                <option value="PSM">PSM</option>
+                                <option value="Anatomy">Anatomy</option>
+                                <option value="Physiology">Physiology</option>
+                                <option value="Biochemistry">Biochemistry</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="ENT">ENT</option>
+                                <option value="Ophthalmology">Ophthalmology</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Anesthesia">Anesthesia</option>
+                                <option value="Radiology">Radiology</option>
+                                <option value="Psychiatry">Psychiatry</option>
+                                <option value="Forensic Medicine">Forensic Medicine</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="manualMinutes">Duration (minutes)</label>
+                            <input type="number" id="manualMinutes" class="form-control" min="1" max="600" placeholder="e.g., 45" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="manualDate">Date</label>
+                            <input type="date" id="manualDate" class="form-control" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary">Log Session</button>
+                            <button type="button" class="btn btn--outline" onclick="closeManualTimeModal()">Cancel</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

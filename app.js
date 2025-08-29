@@ -1,4 +1,4 @@
-// NEET PG Study Planner Application Logic
+// NEET PG Study Planner - Enhanced Version with Fixed Onboarding
 
 // Application Data
 const appData = {
@@ -8,7 +8,7 @@ const appData = {
         "month": 1,
         "name": "Foundation Phase 1",
         "subjects": "General Medicine (Complete)",
-        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "8-10h"},
+        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "8-10h", "working": "6-8h"},
         "mcqDaily": {"beginner": "50-100", "intermediate": "100-150", "working": "80-120"},
         "mockTests": "0-1 (Focus on learning)",
         "milestone": "Complete 1 major subject | 60% MCQ accuracy"
@@ -17,7 +17,7 @@ const appData = {
         "month": 2,
         "name": "Foundation Phase 2",
         "subjects": "Surgery + Pathology (Part 1)",
-        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "8-10h"},
+        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "8-10h", "working": "6-8h"},
         "mcqDaily": {"beginner": "80-130", "intermediate": "130-180", "working": "100-150"},
         "mockTests": "1-2 (Baseline assessment)",
         "milestone": "Complete 2 major subjects | 65% MCQ accuracy"
@@ -26,138 +26,67 @@ const appData = {
         "month": 3,
         "name": "Foundation Phase 3",
         "subjects": "Pathology (Complete) + Pharmacology",
-        "studyHours": {"fullTime": "11-13h", "partTime": "7-9h", "intensive": "9-11h"},
+        "studyHours": {"fullTime": "11-13h", "partTime": "7-9h", "intensive": "9-11h", "working": "7-9h"},
         "mcqDaily": {"beginner": "100-150", "intermediate": "150-200", "working": "120-170"},
         "mockTests": "2-3 (Pattern recognition)",
         "milestone": "Complete 60% syllabus | 70% MCQ accuracy"
-      },
-      {
-        "month": 4,
-        "name": "Foundation Phase 4",
-        "subjects": "OBGYN + Microbiology + PSM",
-        "studyHours": {"fullTime": "11-13h", "partTime": "7-9h", "intensive": "9-11h"},
-        "mcqDaily": {"beginner": "120-180", "intermediate": "180-230", "working": "140-190"},
-        "mockTests": "2-4 (Progress tracking)",
-        "milestone": "Complete 80% syllabus | 75% MCQ accuracy"
-      },
-      {
-        "month": 5,
-        "name": "Integration Phase 1", 
-        "subjects": "Major Subjects Revision + Biochemistry",
-        "studyHours": {"fullTime": "12-14h", "partTime": "8-10h", "intensive": "10-12h"},
-        "mcqDaily": {"beginner": "150-200", "intermediate": "200-250", "working": "170-220"},
-        "mockTests": "4-6 (Regular practice)",
-        "milestone": "2nd read started | 80% mock accuracy"
-      },
-      {
-        "month": 6,
-        "name": "Integration Phase 2",
-        "subjects": "All Subjects 2nd Read + Pediatrics", 
-        "studyHours": {"fullTime": "12-14h", "partTime": "8-10h", "intensive": "10-12h"},
-        "mcqDaily": {"beginner": "180-250", "intermediate": "250-300", "working": "200-250"},
-        "mockTests": "4-6 (Consistency building)",
-        "milestone": "Full syllabus covered | 85% mock accuracy"
-      },
-      {
-        "month": 7,
-        "name": "Consolidation Phase 1",
-        "subjects": "High-Yield Topics + Speed Building",
-        "studyHours": {"fullTime": "13-15h", "partTime": "9-11h", "intensive": "11-13h"},
-        "mcqDaily": {"beginner": "200-300", "intermediate": "300-400", "working": "250-300"},
-        "mockTests": "6-8 (Speed optimization)",
-        "milestone": "Speed optimized | 87% mock accuracy"
-      },
-      {
-        "month": 8,
-        "name": "Consolidation Phase 2",
-        "subjects": "Minor Subjects + Advanced Practice",
-        "studyHours": {"fullTime": "13-15h", "partTime": "9-11h", "intensive": "11-13h"},
-        "mcqDaily": {"beginner": "250-350", "intermediate": "350-450", "working": "300-400"},
-        "mockTests": "8-10 (Peak performance)",
-        "milestone": "All topics mastered | 90% mock accuracy"
-      },
-      {
-        "month": 9,
-        "name": "Final Revision & Exam Prep",
-        "subjects": "Final Review + Peak Performance",
-        "studyHours": {"fullTime": "14-16h", "partTime": "10-12h", "intensive": "12-14h"},
-        "mcqDaily": "300-400 (All levels for exam readiness)",
-        "mockTests": "10+ (Final preparation)",
-        "milestone": "Exam ready | 92%+ mock accuracy"
       }
     ]
   },
   "subjects": [
-    {"name": "General Medicine", "weightage": 16, "days": 20, "priority": "Very High", "mcqPriority": "Daily Heavy"},
-    {"name": "Surgery", "weightage": 13, "days": 18, "priority": "Very High", "mcqPriority": "Daily Heavy"},
-    {"name": "Pathology", "weightage": 11, "days": 16, "priority": "Very High", "mcqPriority": "Daily Heavy"},
-    {"name": "Pharmacology", "weightage": 9, "days": 13, "priority": "High", "mcqPriority": "Daily Moderate"},
-    {"name": "OBGYN", "weightage": 9, "days": 13, "priority": "High", "mcqPriority": "Daily Moderate"},
-    {"name": "Microbiology", "weightage": 7, "days": 10, "priority": "High", "mcqPriority": "Daily Moderate"},
-    {"name": "PSM", "weightage": 7, "days": 10, "priority": "High", "mcqPriority": "Daily Light"},
-    {"name": "Anatomy", "weightage": 5, "days": 8, "priority": "Medium", "mcqPriority": "Alternate Days"},
-    {"name": "Physiology", "weightage": 5, "days": 8, "priority": "Medium", "mcqPriority": "Alternate Days"},
-    {"name": "Biochemistry", "weightage": 5, "days": 7, "priority": "Medium", "mcqPriority": "Alternate Days"},
-    {"name": "Pediatrics", "weightage": 5, "days": 7, "priority": "Medium", "mcqPriority": "Alternate Days"},
-    {"name": "ENT", "weightage": 3, "days": 5, "priority": "Low", "mcqPriority": "Weekly"},
-    {"name": "Ophthalmology", "weightage": 3, "days": 4, "priority": "Low", "mcqPriority": "Weekly"},
-    {"name": "Dermatology", "weightage": 3, "days": 4, "priority": "Low", "mcqPriority": "Weekly"},
-    {"name": "Orthopedics", "weightage": 3, "days": 4, "priority": "Low", "mcqPriority": "Weekly"},
-    {"name": "Anesthesia", "weightage": 3, "days": 4, "priority": "Low", "mcqPriority": "Weekly"},
-    {"name": "Radiology", "weightage": 3, "days": 4, "priority": "Low", "mcqPriority": "Weekly"},
-    {"name": "Psychiatry", "weightage": 2, "days": 3, "priority": "Very Low", "mcqPriority": "Bi-weekly"},
-    {"name": "Forensic Medicine", "weightage": 2, "days": 3, "priority": "Very Low", "mcqPriority": "Bi-weekly"}
-  ],
-  "userTypes": [
-    {
-      "type": "Full-Time Student",
-      "studyHours": "10-15 hours daily",
-      "wakeTime": "6:00 AM",
-      "studyBlocks": "Morning: 4h | Afternoon: 4h | Evening: 3h",
-      "mcqSessions": "2 sessions: Post-lunch + Evening",
-      "challenges": "Maintaining consistency | Avoiding burnout"
-    },
-    {
-      "type": "Working Professional", 
-      "studyHours": "6-10 hours daily",
-      "wakeTime": "5:30 AM",
-      "studyBlocks": "Early Morning: 2h | Evening: 4h | Night: 2h",
-      "mcqSessions": "2 sessions: Morning + Night",
-      "challenges": "Time management | Work-study balance"
-    },
-    {
-      "type": "Intensive Preparation",
-      "studyHours": "12-16 hours daily", 
-      "wakeTime": "5:00 AM",
-      "studyBlocks": "Morning: 5h | Afternoon: 4h | Evening: 4h",
-      "mcqSessions": "3 sessions: Mid-morning + Afternoon + Night",
-      "challenges": "Avoiding burnout | Maintaining peak performance"
-    },
-    {
-      "type": "Part-Time Preparation",
-      "studyHours": "6-8 hours daily",
-      "wakeTime": "6:30 AM", 
-      "studyBlocks": "Morning: 3h | Evening: 4h",
-      "mcqSessions": "2 sessions: Afternoon + Evening",
-      "challenges": "Limited time | Maximizing efficiency"
-    }
-  ],
-  "mockTestProgression": [
-    {"month": 1, "tests": "0-1", "targetScore": "N/A - Learning", "percentile": "Learning Phase", "focus": "Concept gaps identification"},
-    {"month": 2, "tests": "1-2", "targetScore": "30-50 correct", "percentile": "10-30th", "focus": "Major weakness areas"},
-    {"month": 3, "tests": "2-3", "targetScore": "50-70 correct", "percentile": "30-50th", "focus": "Pattern recognition"},
-    {"month": 4, "tests": "2-4", "targetScore": "70-90 correct", "percentile": "50-65th", "focus": "Speed and accuracy balance"},
-    {"month": 5, "tests": "4-6", "targetScore": "90-110 correct", "percentile": "65-75th", "focus": "Cross-subject integration"},
-    {"month": 6, "tests": "4-6", "targetScore": "110-130 correct", "percentile": "75-85th", "focus": "High-yield topic mastery"},
-    {"month": 7, "tests": "6-8", "targetScore": "130-150 correct", "percentile": "85-90th", "focus": "Exam strategy optimization"},
-    {"month": 8, "tests": "8-10", "targetScore": "150-170 correct", "percentile": "90-95th", "focus": "Peak performance maintenance"},
-    {"month": 9, "tests": "10+", "targetScore": "170+ correct", "percentile": "95-99th", "focus": "Confidence and temperament"}
+    {"name": "General Medicine", "weightage": 16, "totalHours": 160, "priority": "Very High", "phase": 1},
+    {"name": "Surgery", "weightage": 13, "totalHours": 144, "priority": "Very High", "phase": 2},
+    {"name": "Pathology", "weightage": 11, "totalHours": 128, "priority": "Very High", "phase": "2-3"},
+    {"name": "Pharmacology", "weightage": 9, "totalHours": 104, "priority": "High", "phase": 3},
+    {"name": "OBGYN", "weightage": 9, "totalHours": 104, "priority": "High", "phase": 4},
+    {"name": "Microbiology", "weightage": 7, "totalHours": 80, "priority": "High", "phase": 4},
+    {"name": "PSM", "weightage": 7, "totalHours": 80, "priority": "High", "phase": 4},
+    {"name": "Anatomy", "weightage": 5, "totalHours": 64, "priority": "Medium", "phase": 5},
+    {"name": "Physiology", "weightage": 5, "totalHours": 64, "priority": "Medium", "phase": 5},
+    {"name": "Biochemistry", "weightage": 5, "totalHours": 56, "priority": "Medium", "phase": 5},
+    {"name": "Pediatrics", "weightage": 5, "totalHours": 56, "priority": "Medium", "phase": 6},
+    {"name": "ENT", "weightage": 3, "totalHours": 40, "priority": "Low", "phase": 7},
+    {"name": "Ophthalmology", "weightage": 3, "totalHours": 32, "priority": "Low", "phase": 7},
+    {"name": "Dermatology", "weightage": 3, "totalHours": 32, "priority": "Low", "phase": 7},
+    {"name": "Orthopedics", "weightage": 3, "totalHours": 32, "priority": "Low", "phase": 8},
+    {"name": "Anesthesia", "weightage": 3, "totalHours": 32, "priority": "Low", "phase": 8},
+    {"name": "Radiology", "weightage": 3, "totalHours": 32, "priority": "Low", "phase": 8},
+    {"name": "Psychiatry", "weightage": 2, "totalHours": 24, "priority": "Very Low", "phase": 8},
+    {"name": "Forensic Medicine", "weightage": 2, "totalHours": 24, "priority": "Very Low", "phase": 8}
   ]
+};
+
+// Enhanced User Data Structure
+let userData = {
+  profile: null,
+  studyStreak: 0,
+  totalStudyHours: 0,
+  totalMCQsCompleted: 0,
+  overallMCQAccuracy: 0,
+  mockTestsTaken: 0,
+  currentMonth: 1,
+  subjectProgress: {},
+  studySessions: [],
+  mcqSessions: [],
+  mockTests: [],
+  lastStudyDate: null,
+  preferences: {
+    theme: "light",
+    notifications: true,
+    startDate: null,
+    targetRank: null,
+    examDate: null,
+    onboardingComplete: false,
+    userType: null,
+    studyHours: 10,
+    prepLevel: null
+  }
 };
 
 // Application State
 let appState = {
   currentStep: 1,
+  maxSteps: 4,
   userType: '',
   studyHours: 10,
   prepLevel: '',
@@ -165,325 +94,604 @@ let appState = {
   examDate: '',
   currentMonth: new Date().getMonth(),
   currentYear: new Date().getFullYear(),
-  timerRunning: false,
-  timerSeconds: 0,
-  timerInterval: null,
-  currentSubjectFilter: 'all'
+  currentSubjectFilter: 'all',
+  activeSessionTimer: null,
+  activeSessionStart: null,
+  activeSessionSubject: null,
+  onboardingData: {
+    profile: null,
+    hours: 10,
+    rank: '',
+    date: ''
+  }
 };
 
-// Utility Functions
-function formatTime(seconds) {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const secs = seconds % 60;
-  
-  if (hours > 0) {
-    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }
-  return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-}
-
-function getRandomInRange(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-// Simple data persistence (using in-memory storage as fallback)
-const dataStore = {};
-
+// Data Storage Functions
 function saveToStorage(key, data) {
   try {
-    if (typeof Storage !== 'undefined') {
-      localStorage.setItem(key, JSON.stringify(data));
-    } else {
-      dataStore[key] = data;
-    }
+    const dataString = JSON.stringify(data);
+    console.log(`Saving to storage: ${key}`, data);
+    // Since localStorage might not be available in sandbox, store in memory
+    window.appStorage = window.appStorage || {};
+    window.appStorage[key] = dataString;
+    return true;
   } catch (e) {
-    dataStore[key] = data;
+    console.warn('Error saving to storage:', e);
+    return false;
   }
 }
 
-function loadFromStorage(key, defaultValue) {
+function loadFromStorage(key, defaultValue = {}) {
   try {
-    if (typeof Storage !== 'undefined') {
-      const data = localStorage.getItem(key);
-      return data ? JSON.parse(data) : defaultValue;
-    } else {
-      return dataStore[key] || defaultValue;
-    }
+    window.appStorage = window.appStorage || {};
+    const data = window.appStorage[key];
+    const result = data ? JSON.parse(data) : defaultValue;
+    console.log(`Loading from storage: ${key}`, result);
+    return result;
   } catch (e) {
-    return dataStore[key] || defaultValue;
+    console.warn('Error loading from storage:', e);
+    return defaultValue;
   }
 }
 
-// Onboarding Functions
-function initializeOnboarding() {
-  console.log('Initializing onboarding...');
+// Initialize today's date for form inputs
+function setTodayDate() {
+  const today = new Date().toISOString().split('T')[0];
+  const mcqDate = document.getElementById('mcqDate');
+  const mockDate = document.getElementById('mockDate');
+  const manualDate = document.getElementById('manualDate');
   
+  if (mcqDate) mcqDate.value = today;
+  if (mockDate) mockDate.value = today;
+  if (manualDate) manualDate.value = today;
+}
+
+// Enhanced Onboarding Functions
+function initializeOnboarding() {
+  console.log('🚀 Initializing enhanced onboarding...');
+  
+  // Reset onboarding state
+  appState.currentStep = 1;
+  appState.userType = '';
+  appState.studyHours = 10;
+  appState.targetRank = '';
+  appState.examDate = '';
+  
+  // Initialize event listeners
+  setupUserTypeSelection();
+  setupStudyHoursSlider();
+  setupGoalsForm();
+  setupNavigationButtons();
+  setupStepIndicators();
+  
+  // Update initial state
+  updateStepIndicators();
+  updateProgressDots();
+  updateNavigationButtons();
+  updateHoursDisplay();
+  
+  // Set minimum exam date to today
+  const examDateInput = document.getElementById('examDate');
+  if (examDateInput) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    examDateInput.min = tomorrow.toISOString().split('T')[0];
+  }
+  
+  console.log('✅ Onboarding initialized successfully');
+}
+
+function setupStepIndicators() {
+  const stepIndicators = document.querySelectorAll('.step-indicator');
+  
+  stepIndicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetStep = index + 1;
+      
+      // Only allow clicking on current step or previous steps
+      if (targetStep <= appState.currentStep || targetStep === appState.currentStep + 1) {
+        // If clicking next step, validate current step first
+        if (targetStep === appState.currentStep + 1) {
+          if (validateCurrentStep()) {
+            goToStep(targetStep);
+          } else {
+            showValidationError();
+          }
+        } else {
+          goToStep(targetStep);
+        }
+      }
+    });
+    
+    // Add keyboard support
+    indicator.setAttribute('tabindex', '0');
+    indicator.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        indicator.click();
+      }
+    });
+  });
+}
+
+function goToStep(targetStep) {
+  if (targetStep < 1 || targetStep > appState.maxSteps) return;
+  
+  // Hide current step
+  const currentStepEl = document.getElementById(`step${appState.currentStep}`);
+  if (currentStepEl) {
+    currentStepEl.classList.remove('active');
+  }
+  
+  // Update state
+  appState.currentStep = targetStep;
+  
+  // Show target step
+  const targetStepEl = document.getElementById(`step${appState.currentStep}`);
+  if (targetStepEl) {
+    targetStepEl.classList.add('active');
+  }
+  
+  // Update UI
+  updateStepIndicators();
+  updateProgressDots();
+  updateNavigationButtons();
+  
+  // Update summary if on final step
+  if (appState.currentStep === 4) {
+    updateSummary();
+  }
+  
+  console.log(`Moved to step ${appState.currentStep}`);
+}
+
+function setupUserTypeSelection() {
   const userTypeCards = document.querySelectorAll('.user-type-card');
-  const prepLevelBtns = document.querySelectorAll('.prep-level-btn');
-  const studyHoursRange = document.getElementById('studyHours');
-  const hoursDisplay = document.getElementById('hoursDisplay');
+  
+  userTypeCards.forEach(card => {
+    card.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Remove previous selection
+      userTypeCards.forEach(c => c.classList.remove('selected'));
+      
+      // Add selection to clicked card
+      card.classList.add('selected');
+      appState.userType = card.dataset.type;
+      appState.onboardingData.profile = card.dataset.type;
+      
+      // Update hours based on profile
+      updateHoursForProfile(card.dataset.type);
+      
+      console.log('User type selected:', appState.userType);
+      updateNavigationButtons();
+    });
+    
+    // Add keyboard support
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+}
+
+function updateHoursForProfile(profileType) {
+  const hoursMap = {
+    'full-time': 12,
+    'working': 8,
+    'intensive': 14,
+    'part-time': 6
+  };
+  
+  const suggestedHours = hoursMap[profileType] || 10;
+  appState.studyHours = suggestedHours;
+  appState.onboardingData.hours = suggestedHours;
+  
+  const slider = document.getElementById('studyHours');
+  if (slider) {
+    slider.value = suggestedHours;
+    updateHoursDisplay();
+  }
+}
+
+function setupStudyHoursSlider() {
+  const slider = document.getElementById('studyHours');
+  const display = document.getElementById('hoursDisplay');
+  const recommendation = document.getElementById('hoursRecommendation');
+  
+  if (!slider || !display) return;
+  
+  const updateDisplay = () => {
+    const hours = parseInt(slider.value);
+    appState.studyHours = hours;
+    appState.onboardingData.hours = hours;
+    display.textContent = hours;
+    
+    // Update recommendation based on hours
+    if (recommendation) {
+      let text = '';
+      if (hours <= 6) {
+        text = 'Light study schedule - Good for busy professionals';
+      } else if (hours <= 10) {
+        text = 'Balanced approach - Perfect for consistent progress';
+      } else if (hours <= 14) {
+        text = 'Intensive preparation - Excellent for dedicated students';
+      } else {
+        text = 'Maximum dedication - Only if you can sustain this pace';
+      }
+      recommendation.textContent = text;
+    }
+    
+    updateNavigationButtons();
+  };
+  
+  slider.addEventListener('input', updateDisplay);
+  slider.addEventListener('change', updateDisplay);
+  
+  // Initialize display
+  updateDisplay();
+}
+
+function setupGoalsForm() {
+  const rankInput = document.getElementById('targetRank');
+  const dateInput = document.getElementById('examDate');
+  
+  if (rankInput) {
+    rankInput.addEventListener('input', function(e) {
+      let value = e.target.value.trim();
+      appState.targetRank = value;
+      appState.onboardingData.rank = value;
+      
+      // Clear any previous custom validity
+      e.target.setCustomValidity('');
+      
+      // Validate rank input
+      if (value && (isNaN(value) || parseInt(value) < 1 || parseInt(value) > 100000)) {
+        e.target.setCustomValidity('Please enter a rank between 1 and 100,000');
+      }
+      
+      updateNavigationButtons();
+    });
+    
+    rankInput.addEventListener('blur', function(e) {
+      if (e.target.value && !isNaN(e.target.value)) {
+        const rank = parseInt(e.target.value);
+        if (rank >= 1 && rank <= 100000) {
+          e.target.value = rank; // Format the number
+        }
+      }
+    });
+  }
+  
+  if (dateInput) {
+    dateInput.addEventListener('change', function(e) {
+      const selectedDate = new Date(e.target.value);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0); // Reset time to compare dates only
+      selectedDate.setHours(0, 0, 0, 0);
+      
+      // Clear any previous custom validity
+      e.target.setCustomValidity('');
+      
+      if (selectedDate <= today) {
+        e.target.setCustomValidity('Exam date must be in the future');
+      }
+      
+      appState.examDate = e.target.value;
+      appState.onboardingData.date = e.target.value;
+      updateNavigationButtons();
+    });
+    
+    // Also handle input event for real-time validation
+    dateInput.addEventListener('input', function(e) {
+      appState.examDate = e.target.value;
+      appState.onboardingData.date = e.target.value;
+      updateNavigationButtons();
+    });
+  }
+}
+
+function setupNavigationButtons() {
   const nextBtn = document.getElementById('nextBtn');
   const prevBtn = document.getElementById('prevBtn');
   const completeBtn = document.getElementById('completeBtn');
-
-  console.log('Found elements:', { userTypeCards: userTypeCards.length, nextBtn: !!nextBtn });
-
-  // User type selection
-  userTypeCards.forEach(card => {
-    card.addEventListener('click', (e) => {
-      e.preventDefault();
-      console.log('User type selected:', card.dataset.type);
-      userTypeCards.forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      appState.userType = card.dataset.type;
-      updateNavigation();
-    });
-  });
-
-  // Prep level selection
-  prepLevelBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      console.log('Prep level selected:', btn.dataset.level);
-      prepLevelBtns.forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      appState.prepLevel = btn.dataset.level;
-      updateNavigation();
-    });
-  });
-
-  // Study hours range - fix the slider interaction
-  if (studyHoursRange && hoursDisplay) {
-    // Initialize display
-    hoursDisplay.textContent = `${appState.studyHours} hours`;
-    studyHoursRange.value = appState.studyHours;
-    
-    // Add multiple event listeners to ensure it works
-    ['input', 'change', 'mousemove'].forEach(eventType => {
-      studyHoursRange.addEventListener(eventType, (e) => {
-        appState.studyHours = parseInt(e.target.value);
-        hoursDisplay.textContent = `${appState.studyHours} hours`;
-        updateNavigation();
-      });
-    });
-  }
-
-  // Form inputs for step 4
-  const targetRankInput = document.getElementById('targetRank');
-  const examDateInput = document.getElementById('examDate');
   
-  if (targetRankInput) {
-    targetRankInput.addEventListener('input', (e) => {
-      appState.targetRank = e.target.value;
-      updateNavigation();
-    });
-    targetRankInput.addEventListener('change', (e) => {
-      appState.targetRank = e.target.value;
-      updateNavigation();
-    });
-  }
-  
-  if (examDateInput) {
-    examDateInput.addEventListener('input', (e) => {
-      appState.examDate = e.target.value;
-      updateNavigation();
-    });
-    examDateInput.addEventListener('change', (e) => {
-      appState.examDate = e.target.value;
-      updateNavigation();
-    });
-  }
-
-  // Navigation buttons - fix the event handlers
   if (nextBtn) {
-    nextBtn.addEventListener('click', (e) => {
+    nextBtn.addEventListener('click', function(e) {
       e.preventDefault();
-      console.log('Next button clicked, current step:', appState.currentStep);
       nextStep();
     });
   }
   
   if (prevBtn) {
-    prevBtn.addEventListener('click', (e) => {
+    prevBtn.addEventListener('click', function(e) {
       e.preventDefault();
-      console.log('Previous button clicked');
       prevStep();
     });
   }
   
   if (completeBtn) {
-    completeBtn.addEventListener('click', (e) => {
+    completeBtn.addEventListener('click', function(e) {
       e.preventDefault();
-      console.log('Complete button clicked');
       completeOnboarding();
     });
   }
-
-  // Initialize navigation state
-  updateNavigation();
-  console.log('Onboarding initialized');
 }
 
-function nextStep() {
-  console.log('nextStep called, current step:', appState.currentStep);
+function updateStepIndicators() {
+  const indicators = document.querySelectorAll('.step-indicator');
   
-  if (appState.currentStep < 4) {
-    const currentStepEl = document.getElementById(`step${appState.currentStep}`);
-    if (currentStepEl) {
-      currentStepEl.classList.remove('active');
-      console.log('Removed active from step', appState.currentStep);
+  indicators.forEach((indicator, index) => {
+    const stepNumber = index + 1;
+    indicator.classList.remove('active', 'completed');
+    
+    if (stepNumber < appState.currentStep) {
+      indicator.classList.add('completed');
+    } else if (stepNumber === appState.currentStep) {
+      indicator.classList.add('active');
     }
-    
-    appState.currentStep++;
-    console.log('Moving to step:', appState.currentStep);
-    
-    const nextStepEl = document.getElementById(`step${appState.currentStep}`);
-    if (nextStepEl) {
-      nextStepEl.classList.add('active');
-      console.log('Added active to step', appState.currentStep);
-    }
-    
-    updateNavigation();
-  }
+  });
 }
 
-function prevStep() {
-  console.log('prevStep called, current step:', appState.currentStep);
+function updateProgressDots() {
+  const dots = document.querySelectorAll('.progress-dot');
   
-  if (appState.currentStep > 1) {
-    const currentStepEl = document.getElementById(`step${appState.currentStep}`);
-    if (currentStepEl) {
-      currentStepEl.classList.remove('active');
+  dots.forEach((dot, index) => {
+    dot.classList.remove('active');
+    if (index === appState.currentStep - 1) {
+      dot.classList.add('active');
     }
-    
-    appState.currentStep--;
-    
-    const prevStepEl = document.getElementById(`step${appState.currentStep}`);
-    if (prevStepEl) {
-      prevStepEl.classList.add('active');
-    }
-    
-    updateNavigation();
-  }
+  });
 }
 
-function updateNavigation() {
+function updateNavigationButtons() {
   const nextBtn = document.getElementById('nextBtn');
   const prevBtn = document.getElementById('prevBtn');
   const completeBtn = document.getElementById('completeBtn');
+  
+  // Update previous button
+  if (prevBtn) {
+    prevBtn.disabled = appState.currentStep === 1;
+  }
+  
+  // Check if current step is valid
+  const canProceed = validateCurrentStep();
+  
+  // Update button visibility and state
+  if (appState.currentStep < appState.maxSteps) {
+    if (nextBtn) {
+      nextBtn.style.display = 'flex';
+      nextBtn.disabled = !canProceed;
+    }
+    if (completeBtn) {
+      completeBtn.style.display = 'none';
+    }
+  } else {
+    if (nextBtn) {
+      nextBtn.style.display = 'none';
+    }
+    if (completeBtn) {
+      completeBtn.style.display = 'flex';
+      completeBtn.disabled = !canProceed;
+    }
+    
+    // Update summary on final step
+    if (appState.currentStep === 4) {
+      updateSummary();
+    }
+  }
+}
 
-  console.log('updateNavigation called, step:', appState.currentStep, 'state:', appState);
-
-  if (prevBtn) prevBtn.disabled = appState.currentStep === 1;
-
-  let canProceed = false;
+function validateCurrentStep() {
   switch (appState.currentStep) {
     case 1:
-      canProceed = appState.userType !== '';
-      console.log('Step 1 - can proceed:', canProceed, 'userType:', appState.userType);
+      return appState.userType !== '';
+    case 2:
+      return appState.studyHours > 0;
+    case 3:
+      // Get fresh values from inputs
+      const rankInput = document.getElementById('targetRank');
+      const dateInput = document.getElementById('examDate');
+      
+      if (rankInput) appState.targetRank = rankInput.value.trim();
+      if (dateInput) appState.examDate = dateInput.value;
+      
+      const rankValid = appState.targetRank !== '' && 
+                       !isNaN(appState.targetRank) && 
+                       parseInt(appState.targetRank) >= 1 && 
+                       parseInt(appState.targetRank) <= 100000;
+      
+      const dateValid = appState.examDate !== '';
+      
+      if (dateValid && appState.examDate) {
+        const selectedDate = new Date(appState.examDate);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        selectedDate.setHours(0, 0, 0, 0);
+        return rankValid && selectedDate > today;
+      }
+      
+      return rankValid && dateValid;
+    case 4:
+      return true; // Summary step is always valid if we reached it
+    default:
+      return false;
+  }
+}
+
+function nextStep() {
+  if (appState.currentStep >= appState.maxSteps) return;
+  
+  if (!validateCurrentStep()) {
+    showValidationError();
+    return;
+  }
+  
+  goToStep(appState.currentStep + 1);
+}
+
+function prevStep() {
+  if (appState.currentStep <= 1) return;
+  goToStep(appState.currentStep - 1);
+}
+
+function showValidationError() {
+  let message = '';
+  switch (appState.currentStep) {
+    case 1:
+      message = 'Please select your study profile to continue.';
       break;
     case 2:
-      canProceed = appState.studyHours > 0;
-      console.log('Step 2 - can proceed:', canProceed, 'studyHours:', appState.studyHours);
+      message = 'Please set your daily study hours.';
       break;
     case 3:
-      canProceed = appState.prepLevel !== '';
-      console.log('Step 3 - can proceed:', canProceed, 'prepLevel:', appState.prepLevel);
-      break;
-    case 4:
-      // Get current values from form
-      const targetRankInput = document.getElementById('targetRank');
-      const examDateInput = document.getElementById('examDate');
-      if (targetRankInput) appState.targetRank = targetRankInput.value;
-      if (examDateInput) appState.examDate = examDateInput.value;
-      
-      canProceed = appState.targetRank !== '' && appState.examDate !== '';
-      console.log('Step 4 - can proceed:', canProceed, 'targetRank:', appState.targetRank, 'examDate:', appState.examDate);
-      
-      if (nextBtn) nextBtn.classList.add('hidden');
-      if (completeBtn) completeBtn.classList.remove('hidden');
+      if (!appState.targetRank || isNaN(appState.targetRank)) {
+        message = 'Please enter a valid target rank (1-100,000).';
+      } else if (parseInt(appState.targetRank) < 1 || parseInt(appState.targetRank) > 100000) {
+        message = 'Target rank must be between 1 and 100,000.';
+      } else if (!appState.examDate) {
+        message = 'Please select your exam date.';
+      } else {
+        const selectedDate = new Date(appState.examDate);
+        const today = new Date();
+        if (selectedDate <= today) {
+          message = 'Please select a future date for your exam.';
+        }
+      }
       break;
   }
+  showMessage(message, 'error');
+}
 
-  if (nextBtn) {
-    nextBtn.disabled = !canProceed;
-    console.log('Next button disabled:', !canProceed);
+function updateSummary() {
+  const profileNames = {
+    'full-time': 'Full-Time Student',
+    'working': 'Working Professional',
+    'intensive': 'Intensive Preparation',
+    'part-time': 'Part-Time Preparation'
+  };
+  
+  document.getElementById('summaryProfile').textContent = profileNames[appState.userType] || 'Not Selected';
+  document.getElementById('summaryHours').textContent = `${appState.studyHours} hours/day`;
+  document.getElementById('summaryRank').textContent = appState.targetRank || 'Not Set';
+  
+  if (appState.examDate) {
+    const examDate = new Date(appState.examDate);
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('summaryDate').textContent = examDate.toLocaleDateString('en-US', options);
+  } else {
+    document.getElementById('summaryDate').textContent = 'Not Set';
   }
-  if (completeBtn) {
-    completeBtn.disabled = !canProceed;
-    console.log('Complete button disabled:', !canProceed);
+}
+
+function updateHoursDisplay() {
+  const display = document.getElementById('hoursDisplay');
+  if (display) {
+    display.textContent = appState.studyHours;
   }
 }
 
 function completeOnboarding() {
-  console.log('completeOnboarding called');
-  
-  // Final validation
-  const targetRankInput = document.getElementById('targetRank');
-  const examDateInput = document.getElementById('examDate');
-  
-  if (targetRankInput) appState.targetRank = targetRankInput.value;
-  if (examDateInput) appState.examDate = examDateInput.value;
-  
-  if (!appState.userType || !appState.prepLevel || !appState.targetRank || !appState.examDate) {
-    alert('Please complete all fields before proceeding.');
+  if (!validateCurrentStep()) {
+    showValidationError();
     return;
   }
   
-  // Save user preferences
-  const userData = {
+  console.log('🎉 Completing onboarding with data:', {
     userType: appState.userType,
     studyHours: appState.studyHours,
-    prepLevel: appState.prepLevel,
+    targetRank: appState.targetRank,
+    examDate: appState.examDate
+  });
+  
+  // Save user preferences
+  userData.preferences = {
+    ...userData.preferences,
+    userType: appState.userType,
+    studyHours: appState.studyHours,
     targetRank: appState.targetRank,
     examDate: appState.examDate,
+    startDate: new Date().toISOString(),
     onboardingComplete: true
   };
   
-  console.log('Saving user data:', userData);
-  saveToStorage('neetPgUserData', userData);
+  // Initialize empty subject progress
+  appData.subjects.forEach(subject => {
+    userData.subjectProgress[subject.name] = {
+      progress: 0,
+      hoursStudied: 0,
+      mcqsCompleted: 0,
+      accuracy: 0,
+      status: 'Not Started'
+    };
+  });
   
-  // Hide onboarding and show main app
+  // Save to storage
+  const saved = saveToStorage('neetPgUserData', userData);
+  
+  if (saved) {
+    showMessage('🎉 Setup completed successfully! Launching your personalized study dashboard...', 'success');
+    setTimeout(() => {
+      transitionToMainApp();
+    }, 1500);
+  } else {
+    showMessage('⚠️ Setup completed but data could not be saved. Your progress will be temporary.', 'warning');
+    setTimeout(() => {
+      transitionToMainApp();
+    }, 2000);
+  }
+}
+
+function transitionToMainApp() {
   const onboarding = document.getElementById('onboarding');
   const mainApp = document.getElementById('mainApp');
   
+  console.log('🔄 Transitioning to main app...');
+  
   if (onboarding) {
-    onboarding.classList.add('hidden');
-    console.log('Onboarding hidden');
-  }
-  if (mainApp) {
-    mainApp.classList.remove('hidden');
-    console.log('Main app shown');
+    onboarding.style.transition = 'opacity 0.5s ease-out';
+    onboarding.style.opacity = '0';
+    
+    setTimeout(() => {
+      onboarding.classList.add('hidden');
+    }, 500);
   }
   
-  // Initialize main app
-  setTimeout(() => {
-    initializeMainApp();
-  }, 100);
+  if (mainApp) {
+    setTimeout(() => {
+      mainApp.classList.remove('hidden');
+      mainApp.style.opacity = '0';
+      mainApp.style.transition = 'opacity 0.5s ease-in';
+      
+      setTimeout(() => {
+        mainApp.style.opacity = '1';
+        initializeMainApp();
+      }, 100);
+    }, 500);
+  }
 }
 
-// Main App Functions
+// Main App Initialization
 function initializeMainApp() {
-  console.log('Initializing main app...');
+  console.log('🏠 Initializing main app...');
   
   setupNavigation();
   setupThemeToggle();
   setupSettings();
-  setupTimer();
+  setupMCQForms();
+  setupMockTestForms();
+  setupSessionControls();
   renderMonthlyPlan();
   renderSubjects();
-  renderAnalytics();
   initializeCalendar();
-  setupMCQPractice();
+  updateDashboard();
+  setTodayDate();
   
-  // Load saved data
-  const savedData = loadFromStorage('neetPgUserData', {});
-  if (Object.keys(savedData).length > 0) {
-    appState = { ...appState, ...savedData };
-  }
-  
-  console.log('Main app initialized');
+  console.log('✅ Main app initialized successfully');
 }
 
 function setupNavigation() {
@@ -491,21 +699,30 @@ function setupNavigation() {
   const contentSections = document.querySelectorAll('.content-section');
 
   navItems.forEach(item => {
-    item.addEventListener('click', (e) => {
+    item.addEventListener('click', function(e) {
       e.preventDefault();
       const targetSection = item.dataset.section;
-      console.log('Navigation clicked:', targetSection);
       
-      // Update active nav item
       navItems.forEach(nav => nav.classList.remove('active'));
       item.classList.add('active');
       
-      // Update active content section
       contentSections.forEach(section => section.classList.remove('active'));
       const targetEl = document.getElementById(targetSection);
       if (targetEl) {
         targetEl.classList.add('active');
-        console.log('Switched to section:', targetSection);
+      }
+      
+      // Update displays when switching sections
+      if (targetSection === 'mcq') {
+        updateMCQStats();
+        renderMCQHistory();
+        updateWeakAreas();
+      } else if (targetSection === 'mocks') {
+        updateMockStats();
+        renderMockHistory();
+        renderMockChart();
+      } else if (targetSection === 'dashboard') {
+        updateDashboard();
       }
     });
   });
@@ -522,7 +739,7 @@ function setupThemeToggle() {
     themeToggle.textContent = '☀️';
   }
   
-  themeToggle.addEventListener('click', (e) => {
+  themeToggle.addEventListener('click', function(e) {
     e.preventDefault();
     const isDark = document.documentElement.getAttribute('data-color-scheme') === 'dark';
     const newTheme = isDark ? 'light' : 'dark';
@@ -530,7 +747,6 @@ function setupThemeToggle() {
     document.documentElement.setAttribute('data-color-scheme', newTheme);
     themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
     saveToStorage('neetPgTheme', newTheme);
-    console.log('Theme switched to:', newTheme);
   });
 }
 
@@ -538,97 +754,571 @@ function setupSettings() {
   const settingsBtn = document.getElementById('settingsBtn');
   
   if (settingsBtn) {
-    settingsBtn.addEventListener('click', (e) => {
+    settingsBtn.addEventListener('click', function(e) {
       e.preventDefault();
-      console.log('Settings button clicked');
       showModal('settingsModal');
       populateSettingsForm();
     });
   }
 }
 
-function showModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) {
-    modal.classList.remove('hidden');
-    modal.classList.add('active');
-    console.log('Modal shown:', modalId);
-  }
-}
-
-function hideModal(modalId) {
-  const modal = document.getElementById(modalId);
-  if (modal) {
-    modal.classList.remove('active');
-    setTimeout(() => {
-      modal.classList.add('hidden');
-    }, 300);
-    console.log('Modal hidden:', modalId);
-  }
-}
-
-function closeSettings() {
-  hideModal('settingsModal');
-}
-
-function populateSettingsForm() {
-  const dailyHours = document.getElementById('dailyHours');
-  const dailyHoursDisplay = document.getElementById('dailyHoursDisplay');
-  const userTypeSelect = document.getElementById('userTypeSelect');
-  const targetRankSettings = document.getElementById('targetRankSettings');
-  const examDateSettings = document.getElementById('examDateSettings');
-  
-  if (dailyHours) {
-    dailyHours.value = appState.studyHours;
-    if (dailyHoursDisplay) dailyHoursDisplay.textContent = `${appState.studyHours} hours`;
-  }
-  if (userTypeSelect) userTypeSelect.value = appState.userType;
-  if (targetRankSettings) targetRankSettings.value = appState.targetRank;
-  if (examDateSettings) examDateSettings.value = appState.examDate;
-  
-  // Add event listener for hours range
-  if (dailyHours && dailyHoursDisplay) {
-    ['input', 'change'].forEach(eventType => {
-      dailyHours.addEventListener(eventType, (e) => {
-        const hours = parseInt(e.target.value);
-        dailyHoursDisplay.textContent = `${hours} hours`;
-      });
+// MCQ Functions
+function setupMCQForms() {
+  const mcqForm = document.getElementById('mcqForm');
+  if (mcqForm) {
+    mcqForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitMCQSession();
     });
   }
 }
 
-function saveSettings() {
-  const dailyHours = document.getElementById('dailyHours');
-  const userTypeSelect = document.getElementById('userTypeSelect');
-  const targetRankSettings = document.getElementById('targetRankSettings');
-  const examDateSettings = document.getElementById('examDateSettings');
+function submitMCQSession() {
+  const subject = document.getElementById('mcqSubject').value;
+  const totalQuestions = parseInt(document.getElementById('mcqTotal').value);
+  const correctAnswers = parseInt(document.getElementById('mcqCorrect').value);
+  const date = document.getElementById('mcqDate').value;
   
-  if (dailyHours) appState.studyHours = parseInt(dailyHours.value);
-  if (userTypeSelect) appState.userType = userTypeSelect.value;
-  if (targetRankSettings) appState.targetRank = targetRankSettings.value;
-  if (examDateSettings) appState.examDate = examDateSettings.value;
+  if (!subject || !totalQuestions || correctAnswers === '' || !date) {
+    showMessage('Please fill in all required fields.', 'error');
+    return;
+  }
   
-  saveToStorage('neetPgUserData', appState);
-  closeSettings();
+  if (correctAnswers > totalQuestions) {
+    showMessage('Correct answers cannot exceed total questions.', 'error');
+    return;
+  }
   
-  // Refresh relevant displays
-  renderMonthlyPlan();
-  console.log('Settings saved');
-}
-
-function resetToDefaults() {
-  appState = {
-    ...appState,
-    userType: 'full-time',
-    studyHours: 10,
-    prepLevel: 'beginner',
-    targetRank: '1000',
-    examDate: ''
+  const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
+  
+  const mcqSession = {
+    id: Date.now(),
+    subject,
+    totalQuestions,
+    correctAnswers,
+    accuracy,
+    date,
+    timestamp: new Date().toISOString()
   };
   
-  populateSettingsForm();
-  saveToStorage('neetPgUserData', appState);
-  console.log('Settings reset to defaults');
+  userData.mcqSessions.push(mcqSession);
+  userData.totalMCQsCompleted += totalQuestions;
+  
+  // Update subject progress
+  if (!userData.subjectProgress[subject]) {
+    userData.subjectProgress[subject] = {
+      progress: 0,
+      hoursStudied: 0,
+      mcqsCompleted: 0,
+      accuracy: 0,
+      status: 'Not Started'
+    };
+  }
+  
+  const subjectProgress = userData.subjectProgress[subject];
+  const prevMCQs = subjectProgress.mcqsCompleted || 0;
+  const prevAccuracy = subjectProgress.accuracy || 0;
+  
+  subjectProgress.mcqsCompleted += totalQuestions;
+  subjectProgress.accuracy = prevMCQs > 0 ? 
+    Math.round(((prevAccuracy * prevMCQs) + (accuracy * totalQuestions)) / (prevMCQs + totalQuestions)) :
+    accuracy;
+  subjectProgress.status = 'In Progress';
+  
+  // Calculate overall accuracy
+  const totalCorrect = userData.mcqSessions.reduce((sum, session) => sum + session.correctAnswers, 0);
+  userData.overallMCQAccuracy = Math.round((totalCorrect / userData.totalMCQsCompleted) * 100);
+  
+  // Update study streak
+  updateStudyStreak(date);
+  
+  saveToStorage('neetPgUserData', userData);
+  
+  // Clear form
+  document.getElementById('mcqForm').reset();
+  setTodayDate();
+  
+  showMessage(`✅ MCQ session logged successfully! You scored ${accuracy}% in ${subject}.`, 'success');
+  updateMCQStats();
+  renderMCQHistory();
+  updateWeakAreas();
+  updateDashboard();
+}
+
+function updateMCQStats() {
+  const totalQuestions = userData.totalMCQsCompleted || 0;
+  const overallAccuracy = userData.overallMCQAccuracy || 0;
+  const sessions = userData.mcqSessions.length || 0;
+  
+  // Calculate daily average
+  const uniqueDates = new Set(userData.mcqSessions.map(s => s.date));
+  const avgDaily = uniqueDates.size > 0 ? Math.round(totalQuestions / uniqueDates.size) : 0;
+  
+  document.getElementById('mcqTotalQuestions').textContent = totalQuestions;
+  document.getElementById('mcqOverallAccuracy').textContent = `${overallAccuracy}%`;
+  document.getElementById('mcqSessions').textContent = sessions;
+  document.getElementById('mcqAvgDaily').textContent = avgDaily;
+}
+
+function renderMCQHistory() {
+  const historyContainer = document.getElementById('mcqHistory');
+  if (!historyContainer) return;
+  
+  if (userData.mcqSessions.length === 0) {
+    historyContainer.innerHTML = '<p>No MCQ sessions recorded yet. Start practicing to see your history!</p>';
+    return;
+  }
+  
+  const sortedSessions = userData.mcqSessions
+    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+    .slice(0, 10); // Show last 10 sessions
+  
+  historyContainer.innerHTML = sortedSessions.map(session => {
+    const accuracyClass = session.accuracy >= 80 ? 'accuracy-good' : 
+                         session.accuracy >= 60 ? 'accuracy-average' : 'accuracy-poor';
+    
+    return `
+      <div class="mcq-session-item">
+        <div class="mcq-session-details">
+          <div class="mcq-session-subject">${session.subject}</div>
+          <div class="mcq-session-stats">
+            ${session.correctAnswers}/${session.totalQuestions} questions • ${new Date(session.date).toLocaleDateString()}
+          </div>
+        </div>
+        <div class="mcq-session-accuracy ${accuracyClass}">
+          ${session.accuracy}%
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateWeakAreas() {
+  const weakAreasContainer = document.getElementById('weakAreas');
+  if (!weakAreasContainer) return;
+  
+  if (userData.mcqSessions.length === 0) {
+    weakAreasContainer.innerHTML = '<p>Complete MCQ sessions to identify weak areas</p>';
+    return;
+  }
+  
+  // Calculate subject-wise accuracy
+  const subjectStats = {};
+  userData.mcqSessions.forEach(session => {
+    if (!subjectStats[session.subject]) {
+      subjectStats[session.subject] = { total: 0, correct: 0 };
+    }
+    subjectStats[session.subject].total += session.totalQuestions;
+    subjectStats[session.subject].correct += session.correctAnswers;
+  });
+  
+  // Find weak areas (accuracy < 70%)
+  const weakAreas = Object.entries(subjectStats)
+    .map(([subject, stats]) => ({
+      subject,
+      accuracy: Math.round((stats.correct / stats.total) * 100)
+    }))
+    .filter(item => item.accuracy < 70)
+    .sort((a, b) => a.accuracy - b.accuracy)
+    .slice(0, 5);
+  
+  if (weakAreas.length === 0) {
+    weakAreasContainer.innerHTML = '<p>Great job! No weak areas identified. Keep practicing!</p>';
+    return;
+  }
+  
+  weakAreasContainer.innerHTML = weakAreas.map(area => `
+    <div class="weak-area-item">
+      <span>${area.subject}</span>
+      <span>${area.accuracy}%</span>
+    </div>
+  `).join('');
+}
+
+// Mock Test Functions
+function setupMockTestForms() {
+  const mockForm = document.getElementById('mockForm');
+  if (mockForm) {
+    mockForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitMockTest();
+    });
+  }
+}
+
+function submitMockTest() {
+  const testName = document.getElementById('mockName').value.trim();
+  const totalQuestions = parseInt(document.getElementById('mockTotal').value);
+  const correctAnswers = parseInt(document.getElementById('mockCorrect').value);
+  const percentile = parseFloat(document.getElementById('mockPercentile').value) || null;
+  const rank = parseInt(document.getElementById('mockRank').value) || null;
+  const date = document.getElementById('mockDate').value;
+  
+  if (!testName || !totalQuestions || correctAnswers === '' || !date) {
+    showMessage('Please fill in all required fields.', 'error');
+    return;
+  }
+  
+  if (correctAnswers > totalQuestions) {
+    showMessage('Correct answers cannot exceed total questions.', 'error');
+    return;
+  }
+  
+  const score = Math.round((correctAnswers / totalQuestions) * 100);
+  
+  const mockTest = {
+    id: Date.now(),
+    testName,
+    totalQuestions,
+    correctAnswers,
+    score,
+    percentile,
+    rank,
+    date,
+    timestamp: new Date().toISOString()
+  };
+  
+  userData.mockTests.push(mockTest);
+  userData.mockTestsTaken++;
+  
+  // Update study streak
+  updateStudyStreak(date);
+  
+  saveToStorage('neetPgUserData', userData);
+  
+  // Clear form
+  document.getElementById('mockForm').reset();
+  document.getElementById('mockTotal').value = '200'; // Reset to default
+  setTodayDate();
+  
+  showMessage(`🎉 Mock test logged successfully! You scored ${score}% in ${testName}.`, 'success');
+  updateMockStats();
+  renderMockHistory();
+  renderMockChart();
+  updateDashboard();
+}
+
+function updateMockStats() {
+  const testsTaken = userData.mockTests.length || 0;
+  const avgScore = testsTaken > 0 ? 
+    Math.round(userData.mockTests.reduce((sum, test) => sum + test.score, 0) / testsTaken) : 0;
+  const bestScore = testsTaken > 0 ? 
+    Math.max(...userData.mockTests.map(test => test.score)) : 0;
+  const bestPercentile = testsTaken > 0 ? 
+    Math.max(...userData.mockTests.map(test => test.percentile || 0)) : 0;
+  
+  document.getElementById('mockTestsTaken').textContent = testsTaken;
+  document.getElementById('mockAvgScore').textContent = `${avgScore}%`;
+  document.getElementById('mockBestScore').textContent = `${bestScore}%`;
+  document.getElementById('mockBestPercentile').textContent = bestPercentile || '-';
+}
+
+function renderMockHistory() {
+  const historyContainer = document.getElementById('mockHistory');
+  if (!historyContainer) return;
+  
+  if (userData.mockTests.length === 0) {
+    historyContainer.innerHTML = '<p>No mock tests recorded yet. Take your first mock test and log it here!</p>';
+    return;
+  }
+  
+  const sortedTests = userData.mockTests
+    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  
+  historyContainer.innerHTML = sortedTests.map(test => `
+    <div class="mock-test-item">
+      <div class="mock-test-details">
+        <div class="mock-test-name">${test.testName}</div>
+        <div class="mock-test-stats">
+          <span>${test.correctAnswers}/${test.totalQuestions}</span>
+          <span>Date: ${new Date(test.date).toLocaleDateString()}</span>
+          ${test.percentile ? `<span>Percentile: ${test.percentile}</span>` : ''}
+          ${test.rank ? `<span>Rank: ${test.rank}</span>` : ''}
+        </div>
+      </div>
+      <div class="mock-test-score">
+        <div class="mock-score-value">${test.score}%</div>
+        <div class="mock-score-label">Score</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMockChart() {
+  const canvas = document.getElementById('mockChart');
+  if (!canvas || userData.mockTests.length === 0) return;
+  
+  // Destroy existing chart if it exists
+  if (window.mockChartInstance) {
+    window.mockChartInstance.destroy();
+  }
+  
+  const ctx = canvas.getContext('2d');
+  const sortedTests = userData.mockTests.sort((a, b) => new Date(a.date) - new Date(b.date));
+  
+  window.mockChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: sortedTests.map(test => new Date(test.date).toLocaleDateString()),
+      datasets: [{
+        label: 'Score %',
+        data: sortedTests.map(test => test.score),
+        borderColor: '#1FB8CD',
+        backgroundColor: 'rgba(31, 184, 205, 0.1)',
+        tension: 0.4,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100
+        }
+      }
+    }
+  });
+}
+
+// Session Control Functions
+function setupSessionControls() {
+  // Manual time entry
+  const manualTimeForm = document.getElementById('manualTimeForm');
+  if (manualTimeForm) {
+    manualTimeForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      submitManualSession();
+    });
+  }
+}
+
+// Study Session Functions
+function startStudySession() {
+  const subject = document.getElementById('sessionSubject').value;
+  if (!subject) {
+    showMessage('Please select a subject first.', 'error');
+    return;
+  }
+  
+  appState.activeSessionSubject = subject;
+  appState.activeSessionStart = new Date();
+  
+  // Update UI
+  document.getElementById('startSessionBtn').classList.add('hidden');
+  document.getElementById('stopSessionBtn').classList.remove('hidden');
+  document.getElementById('activeSession').classList.remove('hidden');
+  document.getElementById('activeSubject').textContent = subject;
+  
+  // Start timer
+  appState.activeSessionTimer = setInterval(updateSessionTimer, 1000);
+  updateSessionTimer();
+  
+  showMessage(`📚 Study session started for ${subject}!`, 'success');
+}
+
+function stopStudySession() {
+  if (!appState.activeSessionStart || !appState.activeSessionSubject) return;
+  
+  const endTime = new Date();
+  const duration = Math.floor((endTime - appState.activeSessionStart) / 1000 / 60); // in minutes
+  
+  if (duration < 1) {
+    showMessage('Session must be at least 1 minute to be logged.', 'error');
+    resetSession();
+    return;
+  }
+  
+  // Log the session
+  const session = {
+    id: Date.now(),
+    subject: appState.activeSessionSubject,
+    duration,
+    date: new Date().toISOString().split('T')[0],
+    timestamp: new Date().toISOString()
+  };
+  
+  userData.studySessions.push(session);
+  userData.totalStudyHours += duration / 60;
+  
+  // Update subject progress
+  if (!userData.subjectProgress[session.subject]) {
+    userData.subjectProgress[session.subject] = {
+      progress: 0,
+      hoursStudied: 0,
+      mcqsCompleted: 0,
+      accuracy: 0,
+      status: 'Not Started'
+    };
+  }
+  
+  userData.subjectProgress[session.subject].hoursStudied += duration / 60;
+  userData.subjectProgress[session.subject].status = 'In Progress';
+  
+  // Update study streak
+  updateStudyStreak(session.date);
+  
+  saveToStorage('neetPgUserData', userData);
+  
+  showMessage(`✅ Study session completed! You studied ${session.subject} for ${duration} minutes.`, 'success');
+  
+  resetSession();
+  updateDashboard();
+}
+
+function resetSession() {
+  if (appState.activeSessionTimer) {
+    clearInterval(appState.activeSessionTimer);
+    appState.activeSessionTimer = null;
+  }
+  
+  appState.activeSessionStart = null;
+  appState.activeSessionSubject = null;
+  
+  // Update UI
+  document.getElementById('startSessionBtn').classList.remove('hidden');
+  document.getElementById('stopSessionBtn').classList.add('hidden');
+  document.getElementById('activeSession').classList.add('hidden');
+  document.getElementById('sessionSubject').selectedIndex = 0;
+}
+
+function updateSessionTimer() {
+  if (!appState.activeSessionStart) return;
+  
+  const elapsed = new Date() - appState.activeSessionStart;
+  const minutes = Math.floor(elapsed / 1000 / 60);
+  const seconds = Math.floor((elapsed / 1000) % 60);
+  
+  const timerDisplay = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  document.getElementById('sessionTimer').textContent = timerDisplay;
+}
+
+function submitManualSession() {
+  const subject = document.getElementById('manualSubject').value;
+  const duration = parseInt(document.getElementById('manualMinutes').value);
+  const date = document.getElementById('manualDate').value;
+  
+  if (!subject || !duration || !date) {
+    showMessage('Please fill in all fields.', 'error');
+    return;
+  }
+  
+  const session = {
+    id: Date.now(),
+    subject,
+    duration,
+    date,
+    timestamp: new Date().toISOString(),
+    manual: true
+  };
+  
+  userData.studySessions.push(session);
+  userData.totalStudyHours += duration / 60;
+  
+  // Update subject progress
+  if (!userData.subjectProgress[subject]) {
+    userData.subjectProgress[subject] = {
+      progress: 0,
+      hoursStudied: 0,
+      mcqsCompleted: 0,
+      accuracy: 0,
+      status: 'Not Started'
+    };
+  }
+  
+  userData.subjectProgress[subject].hoursStudied += duration / 60;
+  userData.subjectProgress[subject].status = 'In Progress';
+  
+  // Update study streak
+  updateStudyStreak(date);
+  
+  saveToStorage('neetPgUserData', userData);
+  
+  // Clear form and close modal
+  document.getElementById('manualTimeForm').reset();
+  setTodayDate();
+  closeManualTimeModal();
+  
+  showMessage(`✅ Manual session logged! You studied ${subject} for ${duration} minutes.`, 'success');
+  updateDashboard();
+}
+
+function updateStudyStreak(studyDate) {
+  const today = new Date().toISOString().split('T')[0];
+  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  
+  // Get all unique study dates from sessions, MCQs, and mock tests
+  const allDates = new Set([
+    ...userData.studySessions.map(s => s.date),
+    ...userData.mcqSessions.map(s => s.date),
+    ...userData.mockTests.map(s => s.date),
+    studyDate
+  ]);
+  
+  const sortedDates = Array.from(allDates).sort().reverse();
+  
+  // Calculate streak from today backwards
+  let streak = 0;
+  let currentDate = today;
+  
+  for (const date of sortedDates) {
+    if (date === currentDate) {
+      streak++;
+      const prevDate = new Date(new Date(currentDate) - 86400000).toISOString().split('T')[0];
+      currentDate = prevDate;
+    } else if (date === yesterday && currentDate === today && !sortedDates.includes(today)) {
+      // If no activity today but activity yesterday, start from yesterday
+      if (date === yesterday) {
+        streak++;
+        currentDate = new Date(new Date(yesterday) - 86400000).toISOString().split('T')[0];
+      }
+    } else {
+      break;
+    }
+  }
+  
+  userData.studyStreak = streak;
+  userData.lastStudyDate = studyDate;
+}
+
+function updateDashboard() {
+  // Calculate today's stats
+  const today = new Date().toISOString().split('T')[0];
+  
+  const todayStudyMinutes = userData.studySessions
+    .filter(s => s.date === today)
+    .reduce((sum, s) => sum + s.duration, 0);
+  
+  const todayMCQs = userData.mcqSessions
+    .filter(s => s.date === today)
+    .reduce((sum, s) => sum + s.totalQuestions, 0);
+  
+  const todaySessions = userData.studySessions.filter(s => s.date === today).length;
+  
+  // Update today's progress
+  document.getElementById('todayStudyTime').textContent = `${todayStudyMinutes} mins`;
+  document.getElementById('todayMCQs').textContent = todayMCQs;
+  document.getElementById('todaySessions').textContent = todaySessions;
+  
+  // Update overall stats
+  document.getElementById('studyStreak').textContent = userData.studyStreak || 0;
+  document.getElementById('overallAccuracy').textContent = `${userData.overallMCQAccuracy || 0}%`;
+  document.getElementById('totalHours').textContent = Math.round(userData.totalStudyHours || 0);
+  document.getElementById('totalMCQs').textContent = userData.totalMCQsCompleted || 0;
+}
+
+// Quick Action Functions
+function startQuickSession() {
+  showModal('manualTimeModal');
+}
+
+function quickMCQEntry() {
+  // Switch to MCQ section
+  const mcqNav = document.querySelector('[data-section="mcq"]');
+  if (mcqNav) {
+    mcqNav.click();
+  }
 }
 
 // Study Planner Functions
@@ -648,11 +1338,13 @@ function createMonthCard(month, monthNumber) {
   const card = document.createElement('div');
   card.className = 'month-card';
   
-  const userTypeKey = appState.userType === 'full-time' ? 'fullTime' : 
-                     appState.userType === 'part-time' ? 'partTime' : 
-                     appState.userType === 'intensive' ? 'intensive' : 'fullTime';
+  const userTypeKey = (userData.preferences?.userType === 'full-time') ? 'fullTime' : 
+                     (userData.preferences?.userType === 'part-time') ? 'partTime' : 
+                     (userData.preferences?.userType === 'intensive') ? 'intensive' : 
+                     (userData.preferences?.userType === 'working') ? 'working' : 'fullTime';
   
-  const prepLevelKey = appState.userType === 'working' ? 'working' : appState.prepLevel;
+  const prepLevelKey = (userData.preferences?.userType === 'working') ? 'working' : 
+                      (userData.preferences?.prepLevel || 'beginner');
   
   card.innerHTML = `
     <div class="month-header">
@@ -665,7 +1357,7 @@ function createMonthCard(month, monthNumber) {
       <div><strong>Daily MCQs:</strong> ${typeof month.mcqDaily === 'string' ? month.mcqDaily : month.mcqDaily[prepLevelKey] || '100-150'}</div>
       <div><strong>Mock Tests:</strong> ${month.mockTests}</div>
     </div>
-    <div class="month-milestone">${month.milestone}</div>
+    <div class="month-milestone">🎯 ${month.milestone}</div>
   `;
   
   return card;
@@ -679,7 +1371,7 @@ function initializeCalendar() {
   const nextMonthBtn = document.getElementById('nextMonth');
   
   if (monthlyViewBtn) {
-    monthlyViewBtn.addEventListener('click', (e) => {
+    monthlyViewBtn.addEventListener('click', function(e) {
       e.preventDefault();
       const monthlyView = document.getElementById('monthlyView');
       const calendarView = document.getElementById('calendarView');
@@ -697,7 +1389,7 @@ function initializeCalendar() {
   }
   
   if (calendarViewBtn) {
-    calendarViewBtn.addEventListener('click', (e) => {
+    calendarViewBtn.addEventListener('click', function(e) {
       e.preventDefault();
       const monthlyView = document.getElementById('monthlyView');
       const calendarView = document.getElementById('calendarView');
@@ -716,7 +1408,7 @@ function initializeCalendar() {
   }
   
   if (prevMonthBtn) {
-    prevMonthBtn.addEventListener('click', (e) => {
+    prevMonthBtn.addEventListener('click', function(e) {
       e.preventDefault();
       appState.currentMonth--;
       if (appState.currentMonth < 0) {
@@ -728,7 +1420,7 @@ function initializeCalendar() {
   }
   
   if (nextMonthBtn) {
-    nextMonthBtn.addEventListener('click', (e) => {
+    nextMonthBtn.addEventListener('click', function(e) {
       e.preventDefault();
       appState.currentMonth++;
       if (appState.currentMonth > 11) {
@@ -780,6 +1472,13 @@ function renderCalendar() {
     calendarGrid.appendChild(emptyDay);
   }
   
+  // Get all activity dates
+  const activityDates = new Set([
+    ...userData.studySessions.map(s => s.date),
+    ...userData.mcqSessions.map(s => s.date),
+    ...userData.mockTests.map(s => s.date)
+  ]);
+  
   // Add days of the month
   for (let day = 1; day <= lastDay.getDate(); day++) {
     const dayElement = document.createElement('div');
@@ -787,13 +1486,13 @@ function renderCalendar() {
     dayElement.textContent = day;
     
     const currentDate = new Date(appState.currentYear, appState.currentMonth, day);
+    const dateString = currentDate.toISOString().split('T')[0];
     
     if (currentDate.toDateString() === today.toDateString()) {
       dayElement.classList.add('today');
     }
     
-    // Add study sessions (simulated)
-    if (Math.random() > 0.3) {
+    if (activityDates.has(dateString)) {
       dayElement.classList.add('has-session');
     }
     
@@ -809,7 +1508,7 @@ function renderSubjects() {
   if (!subjectsGrid) return;
   
   filterBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
+    btn.addEventListener('click', function(e) {
       e.preventDefault();
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -852,7 +1551,15 @@ function createSubjectCard(subject) {
   card.className = 'subject-card';
   
   const priorityClass = `priority-${subject.priority.toLowerCase().replace(' ', '-')}`;
-  const progress = getRandomInRange(30, 90); // Simulated progress
+  
+  // Get actual progress from user data
+  const subjectData = userData.subjectProgress[subject.name] || {
+    progress: 0,
+    hoursStudied: 0,
+    mcqsCompleted: 0,
+    accuracy: 0,
+    status: 'Not Started'
+  };
   
   card.innerHTML = `
     <div class="subject-header">
@@ -860,20 +1567,15 @@ function createSubjectCard(subject) {
       <span class="priority-badge ${priorityClass}">${subject.priority}</span>
     </div>
     <div class="subject-stats">
-      <div>
-        <strong>Weightage:</strong> ${subject.weightage}%
-      </div>
-      <div>
-        <strong>Study Days:</strong> ${subject.days}
-      </div>
-      <div>
-        <strong>MCQ Priority:</strong> ${subject.mcqPriority}
-      </div>
+      <div><strong>Weightage:</strong> ${subject.weightage}%</div>
+      <div><strong>Total Hours:</strong> ${subject.totalHours}h</div>
+      <div><strong>MCQs Done:</strong> ${subjectData.mcqsCompleted}</div>
+      <div><strong>Accuracy:</strong> ${subjectData.accuracy}%</div>
     </div>
     <div class="subject-progress">
-      <span>Progress: ${progress}%</span>
+      <span>Hours Studied: ${Math.round(subjectData.hoursStudied * 10) / 10}h | Status: ${subjectData.status}</span>
       <div class="progress-bar">
-        <div class="progress-fill" style="width: ${progress}%"></div>
+        <div class="progress-fill" style="width: ${Math.min((subjectData.hoursStudied / subject.totalHours) * 100, 100)}%"></div>
       </div>
     </div>
   `;
@@ -881,300 +1583,247 @@ function createSubjectCard(subject) {
   return card;
 }
 
-// Timer Functions
-function setupTimer() {
-  const startButtons = document.querySelectorAll('.schedule-item .btn--primary');
-  
-  startButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const scheduleItem = e.target.closest('.schedule-item');
-      const subjectEl = scheduleItem ? scheduleItem.querySelector('.subject') : null;
-      const subject = subjectEl ? subjectEl.textContent : 'Study Session';
-      console.log('Starting timer for:', subject);
-      startStudyTimer(subject);
-    });
-  });
-  
-  // Timer controls
-  const startPauseBtn = document.getElementById('startPauseBtn');
-  const resetBtn = document.getElementById('resetBtn');
-  const completeSessionBtn = document.getElementById('completeSessionBtn');
-  
-  if (startPauseBtn) {
-    startPauseBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      toggleTimer();
-    });
-  }
-  if (resetBtn) {
-    resetBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      resetTimer();
-    });
-  }
-  if (completeSessionBtn) {
-    completeSessionBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      completeSession();
-    });
+// Utility Functions
+function showModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) {
+    modal.classList.remove('hidden');
+    modal.classList.add('active');
   }
 }
 
-function startStudyTimer(subject) {
-  const timerSubject = document.getElementById('timerSubject');
-  if (timerSubject) timerSubject.textContent = `${subject} - Study Session`;
-  showModal('timerModal');
-  resetTimer();
-}
-
-function toggleTimer() {
-  const startPauseBtn = document.getElementById('startPauseBtn');
-  
-  if (appState.timerRunning) {
-    clearInterval(appState.timerInterval);
-    appState.timerRunning = false;
-    if (startPauseBtn) startPauseBtn.textContent = 'Resume';
-    console.log('Timer paused');
-  } else {
-    appState.timerInterval = setInterval(() => {
-      appState.timerSeconds++;
-      updateTimerDisplay();
-    }, 1000);
-    appState.timerRunning = true;
-    if (startPauseBtn) startPauseBtn.textContent = 'Pause';
-    console.log('Timer started');
+function hideModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) {
+    modal.classList.remove('active');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+    }, 300);
   }
 }
 
-function resetTimer() {
-  clearInterval(appState.timerInterval);
-  appState.timerRunning = false;
-  appState.timerSeconds = 0;
-  updateTimerDisplay();
-  const startPauseBtn = document.getElementById('startPauseBtn');
-  if (startPauseBtn) startPauseBtn.textContent = 'Start';
-  console.log('Timer reset');
-}
-
-function updateTimerDisplay() {
-  const timerText = document.getElementById('timerText');
-  if (timerText) timerText.textContent = formatTime(appState.timerSeconds);
-}
-
-function completeSession() {
-  const sessionMinutes = Math.floor(appState.timerSeconds / 60);
-  alert(`Great job! You studied for ${sessionMinutes} minutes. Keep up the excellent work!`);
-  closeTimer();
-}
-
-function closeTimer() {
-  resetTimer();
-  hideModal('timerModal');
-}
-
-// MCQ Practice Functions
-function setupMCQPractice() {
-  const practiceBtns = document.querySelectorAll('.practice-btn');
+function showMessage(message, type = 'success') {
+  // Create or update message element
+  let messageEl = document.getElementById('appMessage');
+  if (!messageEl) {
+    messageEl = document.createElement('div');
+    messageEl.id = 'appMessage';
+    messageEl.style.cssText = `
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3000;
+      max-width: 500px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    `;
+    document.body.appendChild(messageEl);
+  }
   
-  practiceBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const subject = btn.dataset.subject;
-      startMCQPractice(subject);
-    });
-  });
-}
-
-function startMCQPractice(subject) {
-  alert(`Starting ${subject} MCQ practice! This would navigate to the practice interface.`);
-}
-
-// Analytics Functions
-function renderAnalytics() {
+  messageEl.textContent = message;
+  messageEl.className = `${type}-message`;
+  
+  // Auto hide after 4 seconds
   setTimeout(() => {
-    try {
-      // Study Hours Chart
-      const studyHoursCtx = document.getElementById('studyHoursChart');
-      if (studyHoursCtx && typeof Chart !== 'undefined') {
-        new Chart(studyHoursCtx.getContext('2d'), {
-          type: 'line',
-          data: {
-            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7'],
-            datasets: [{
-              label: 'Study Hours',
-              data: [45, 52, 48, 61, 58, 67, 72],
-              borderColor: '#1FB8CD',
-              backgroundColor: 'rgba(31, 184, 205, 0.1)',
-              tension: 0.4,
-              fill: true
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: {
-                display: false
-              }
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                title: {
-                  display: true,
-                  text: 'Hours'
-                }
-              }
-            }
-          }
-        });
-      }
-
-      // Subject Performance Chart
-      const subjectPerformanceCtx = document.getElementById('subjectPerformanceChart');
-      if (subjectPerformanceCtx && typeof Chart !== 'undefined') {
-        new Chart(subjectPerformanceCtx.getContext('2d'), {
-          type: 'radar',
-          data: {
-            labels: ['Medicine', 'Surgery', 'Pathology', 'Pharmacology', 'OBGYN', 'Microbiology'],
-            datasets: [{
-              label: 'Performance %',
-              data: [85, 78, 82, 75, 88, 79],
-              borderColor: '#1FB8CD',
-              backgroundColor: 'rgba(31, 184, 205, 0.2)',
-              pointBackgroundColor: '#1FB8CD',
-              pointBorderColor: '#fff',
-              pointHoverBackgroundColor: '#fff',
-              pointHoverBorderColor: '#1FB8CD'
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: {
-                display: false
-              }
-            },
-            scales: {
-              r: {
-                beginAtZero: true,
-                max: 100
-              }
-            }
-          }
-        });
-      }
-
-      // Mock Test Progress Chart
-      const mockTestCtx = document.getElementById('mockTestChart');
-      if (mockTestCtx && typeof Chart !== 'undefined') {
-        new Chart(mockTestCtx.getContext('2d'), {
-          type: 'bar',
-          data: {
-            labels: ['Test 1', 'Test 2', 'Test 3', 'Test 4', 'Test 5', 'Test 6', 'Test 7'],
-            datasets: [{
-              label: 'Score',
-              data: [45, 52, 58, 67, 72, 78, 82],
-              backgroundColor: ['#1FB8CD', '#FFC185', '#B4413C', '#ECEBD5', '#5D878F', '#DB4545', '#D2BA4C']
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: {
-                display: false
-              }
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                max: 100,
-                title: {
-                  display: true,
-                  text: 'Score %'
-                }
-              }
-            }
-          }
-        });
-      }
-
-      // MCQ Accuracy Chart
-      const accuracyCtx = document.getElementById('accuracyChart');
-      if (accuracyCtx && typeof Chart !== 'undefined') {
-        new Chart(accuracyCtx.getContext('2d'), {
-          type: 'line',
-          data: {
-            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-            datasets: [{
-              label: 'Accuracy %',
-              data: [75, 78, 82, 79, 85, 88, 84],
-              borderColor: '#1FB8CD',
-              backgroundColor: 'rgba(31, 184, 205, 0.1)',
-              tension: 0.4,
-              fill: true
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: {
-                display: false
-              }
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                max: 100,
-                title: {
-                  display: true,
-                  text: 'Accuracy %'
-                }
-              }
-            }
-          }
-        });
-      }
-    } catch (e) {
-      console.log('Chart rendering error:', e);
+    if (messageEl.parentNode) {
+      messageEl.parentNode.removeChild(messageEl);
     }
-  }, 500);
+  }, 4000);
 }
 
-// Initialize Application
+function populateSettingsForm() {
+  const dailyHours = document.getElementById('dailyHours');
+  const dailyHoursDisplay = document.getElementById('dailyHoursDisplay');
+  const userTypeSelect = document.getElementById('userTypeSelect');
+  const targetRankSettings = document.getElementById('targetRankSettings');
+  const examDateSettings = document.getElementById('examDateSettings');
+  
+  if (dailyHours) {
+    dailyHours.value = userData.preferences?.studyHours || 10;
+    if (dailyHoursDisplay) dailyHoursDisplay.textContent = `${userData.preferences?.studyHours || 10} hours`;
+  }
+  if (userTypeSelect) userTypeSelect.value = userData.preferences?.userType || 'full-time';
+  if (targetRankSettings) targetRankSettings.value = userData.preferences?.targetRank || '';
+  if (examDateSettings) examDateSettings.value = userData.preferences?.examDate || '';
+  
+  // Add event listener for hours range
+  if (dailyHours && dailyHoursDisplay) {
+    ['input', 'change'].forEach(eventType => {
+      dailyHours.addEventListener(eventType, function(e) {
+        const hours = parseInt(e.target.value);
+        dailyHoursDisplay.textContent = `${hours} hours`;
+      });
+    });
+  }
+}
+
+// Global Functions for HTML
+function startQuickSession() {
+  showModal('manualTimeModal');
+}
+
+function quickMCQEntry() {
+  const mcqNav = document.querySelector('[data-section="mcq"]');
+  if (mcqNav) {
+    mcqNav.click();
+  }
+}
+
+function startStudySession() {
+  const subject = document.getElementById('sessionSubject').value;
+  if (!subject) {
+    showMessage('Please select a subject first.', 'error');
+    return;
+  }
+  
+  appState.activeSessionSubject = subject;
+  appState.activeSessionStart = new Date();
+  
+  // Update UI
+  document.getElementById('startSessionBtn').classList.add('hidden');
+  document.getElementById('stopSessionBtn').classList.remove('hidden');
+  document.getElementById('activeSession').classList.remove('hidden');
+  document.getElementById('activeSubject').textContent = subject;
+  
+  // Start timer
+  appState.activeSessionTimer = setInterval(updateSessionTimer, 1000);
+  updateSessionTimer();
+  
+  showMessage(`📚 Study session started for ${subject}!`, 'success');
+}
+
+function stopStudySession() {
+  if (!appState.activeSessionStart || !appState.activeSessionSubject) return;
+  
+  const endTime = new Date();
+  const duration = Math.floor((endTime - appState.activeSessionStart) / 1000 / 60); // in minutes
+  
+  if (duration < 1) {
+    showMessage('Session must be at least 1 minute to be logged.', 'error');
+    resetSession();
+    return;
+  }
+  
+  // Log the session
+  const session = {
+    id: Date.now(),
+    subject: appState.activeSessionSubject,
+    duration,
+    date: new Date().toISOString().split('T')[0],
+    timestamp: new Date().toISOString()
+  };
+  
+  userData.studySessions.push(session);
+  userData.totalStudyHours += duration / 60;
+  
+  // Update subject progress
+  if (!userData.subjectProgress[session.subject]) {
+    userData.subjectProgress[session.subject] = {
+      progress: 0,
+      hoursStudied: 0,
+      mcqsCompleted: 0,
+      accuracy: 0,
+      status: 'Not Started'
+    };
+  }
+  
+  userData.subjectProgress[session.subject].hoursStudied += duration / 60;
+  userData.subjectProgress[session.subject].status = 'In Progress';
+  
+  // Update study streak
+  updateStudyStreak(session.date);
+  
+  saveToStorage('neetPgUserData', userData);
+  
+  showMessage(`✅ Study session completed! You studied ${session.subject} for ${duration} minutes.`, 'success');
+  
+  resetSession();
+  updateDashboard();
+}
+
+function closeSettings() {
+  hideModal('settingsModal');
+}
+
+function saveSettings() {
+  const dailyHours = document.getElementById('dailyHours');
+  const userTypeSelect = document.getElementById('userTypeSelect');
+  const targetRankSettings = document.getElementById('targetRankSettings');
+  const examDateSettings = document.getElementById('examDateSettings');
+  
+  if (dailyHours) userData.preferences.studyHours = parseInt(dailyHours.value);
+  if (userTypeSelect) userData.preferences.userType = userTypeSelect.value;
+  if (targetRankSettings) userData.preferences.targetRank = targetRankSettings.value;
+  if (examDateSettings) userData.preferences.examDate = examDateSettings.value;
+  
+  saveToStorage('neetPgUserData', userData);
+  closeSettings();
+  
+  renderMonthlyPlan();
+  showMessage('Settings saved successfully!', 'success');
+}
+
+function resetToDefaults() {
+  userData.preferences = {
+    ...userData.preferences,
+    userType: 'full-time',
+    studyHours: 10,
+    prepLevel: 'beginner',
+    targetRank: '1000',
+    examDate: ''
+  };
+  
+  populateSettingsForm();
+  saveToStorage('neetPgUserData', userData);
+  showMessage('Settings reset to defaults!', 'success');
+}
+
+function closeManualTimeModal() {
+  hideModal('manualTimeModal');
+}
+
+// Application Initialization
 document.addEventListener('DOMContentLoaded', function() {
-  console.log('DOM Content Loaded');
+  console.log('🎯 NEET PG Study Planner - Enhanced Version Starting...');
   
-  // Check if user has completed onboarding
+  // Load saved user data
   const savedData = loadFromStorage('neetPgUserData', {});
-  console.log('Saved data:', savedData);
   
-  if (savedData.onboardingComplete && savedData.userType) {
+  if (savedData.preferences?.onboardingComplete) {
     // User has completed onboarding, show main app
-    console.log('User has completed onboarding, showing main app');
+    console.log('✅ User has completed onboarding, loading main app...');
     const onboarding = document.getElementById('onboarding');
     const mainApp = document.getElementById('mainApp');
     
     if (onboarding) onboarding.classList.add('hidden');
     if (mainApp) mainApp.classList.remove('hidden');
     
-    appState = { ...appState, ...savedData };
+    // Merge saved data
+    userData = { ...userData, ...savedData };
+    
     setTimeout(() => {
       initializeMainApp();
     }, 100);
   } else {
     // Show onboarding
-    console.log('Showing onboarding');
+    console.log('🔄 Starting onboarding flow...');
     initializeOnboarding();
   }
+  
+  console.log('🎉 Application initialized successfully');
 });
 
-// Global functions for HTML onclick handlers
-window.closeTimer = closeTimer;
+// Make functions available globally for HTML onclick handlers
+window.startQuickSession = startQuickSession;
+window.quickMCQEntry = quickMCQEntry;
+window.startStudySession = startStudySession;
+window.stopStudySession = stopStudySession;
 window.closeSettings = closeSettings;
 window.saveSettings = saveSettings;
 window.resetToDefaults = resetToDefaults;
+window.closeManualTimeModal = closeManualTimeModal;
