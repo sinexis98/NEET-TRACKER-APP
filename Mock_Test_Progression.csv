@@ -1,0 +1,10 @@
+Month,Mock_Frequency,Target_Score,Expected_Percentile,Analysis_Time,Focus_After_Mock
+October,1 test,40-60 correct,30-50th,2 hours,Identify major gaps in foundation
+November,2 tests,60-80 correct,50-65th,2.5 hours,Speed and accuracy building
+December,2 tests,80-100 correct,65-75th,3 hours,Subject-wise weakness elimination
+January,4 tests,100-120 correct,75-85th,3 hours,Cross-subject integration issues
+February,4 tests,120-140 correct,85-90th,2.5 hours,High-yield topic mastery
+March,6 tests,140-155 correct,90-93rd,2 hours,Fine-tuning exam strategy
+April,8 tests,155-165 correct,93-95th,1.5 hours,Eliminating careless mistakes
+May,10+ tests,165-175 correct,95-97th,1 hour,Maintaining peak performance
+June,5 tests,175+ correct,97-99th,30 minutes,Final confidence building
