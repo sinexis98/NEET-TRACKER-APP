@@ -1,4 +1,4 @@
-// NEET PG Study Planner - Enhanced Version with Fixed Onboarding
+// NEET PG Study Planner - Enhanced Version with Fixed 5-Step Onboarding
 
 // Application Data
 const appData = {
@@ -8,16 +8,16 @@ const appData = {
         "month": 1,
         "name": "Foundation Phase 1",
         "subjects": "General Medicine (Complete)",
-        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "8-10h", "working": "6-8h"},
+        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "12-14h", "working": "6-8h"},
         "mcqDaily": {"beginner": "50-100", "intermediate": "100-150", "working": "80-120"},
         "mockTests": "0-1 (Focus on learning)",
         "milestone": "Complete 1 major subject | 60% MCQ accuracy"
       },
       {
         "month": 2,
-        "name": "Foundation Phase 2",
+        "name": "Foundation Phase 2", 
         "subjects": "Surgery + Pathology (Part 1)",
-        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "8-10h", "working": "6-8h"},
+        "studyHours": {"fullTime": "10-12h", "partTime": "6-8h", "intensive": "12-14h", "working": "6-8h"},
         "mcqDaily": {"beginner": "80-130", "intermediate": "130-180", "working": "100-150"},
         "mockTests": "1-2 (Baseline assessment)",
         "milestone": "Complete 2 major subjects | 65% MCQ accuracy"
@@ -26,7 +26,7 @@ const appData = {
         "month": 3,
         "name": "Foundation Phase 3",
         "subjects": "Pathology (Complete) + Pharmacology",
-        "studyHours": {"fullTime": "11-13h", "partTime": "7-9h", "intensive": "9-11h", "working": "7-9h"},
+        "studyHours": {"fullTime": "11-13h", "partTime": "7-9h", "intensive": "13-15h", "working": "7-9h"},
         "mcqDaily": {"beginner": "100-150", "intermediate": "150-200", "working": "120-170"},
         "mockTests": "2-3 (Pattern recognition)",
         "milestone": "Complete 60% syllabus | 70% MCQ accuracy"
@@ -36,7 +36,7 @@ const appData = {
   "subjects": [
     {"name": "General Medicine", "weightage": 16, "totalHours": 160, "priority": "Very High", "phase": 1},
     {"name": "Surgery", "weightage": 13, "totalHours": 144, "priority": "Very High", "phase": 2},
-    {"name": "Pathology", "weightage": 11, "totalHours": 128, "priority": "Very High", "phase": "2-3"},
+    {"name": "Pathology", "weightage": 11, "totalHours": 128, "priority": "Very High", "phase": 2},
     {"name": "Pharmacology", "weightage": 9, "totalHours": 104, "priority": "High", "phase": 3},
     {"name": "OBGYN", "weightage": 9, "totalHours": 104, "priority": "High", "phase": 4},
     {"name": "Microbiology", "weightage": 7, "totalHours": 80, "priority": "High", "phase": 4},
@@ -76,34 +76,47 @@ let userData = {
     startDate: null,
     targetRank: null,
     examDate: null,
+    motivation: null,
+    planDuration: 9,
+    studyStyle: "balanced",
+    notificationPrefs: {
+      study: true,
+      mcq: true,
+      mock: false,
+      progress: true
+    },
+    subjectPriority: [],
     onboardingComplete: false,
     userType: null,
-    studyHours: 10,
-    prepLevel: null
+    studyHours: 10
   }
 };
 
 // Application State
 let appState = {
   currentStep: 1,
-  maxSteps: 4,
+  maxSteps: 5,
   userType: '',
   studyHours: 10,
-  prepLevel: '',
   targetRank: '',
   examDate: '',
+  motivation: '',
+  planDuration: 9,
+  studyStyle: 'balanced',
+  notificationPrefs: {
+    study: true,
+    mcq: true,
+    mock: false,
+    progress: true
+  },
+  subjectPriority: ['General Medicine', 'Surgery', 'Pathology', 'Pharmacology', 'OBGYN'],
   currentMonth: new Date().getMonth(),
   currentYear: new Date().getFullYear(),
   currentSubjectFilter: 'all',
   activeSessionTimer: null,
   activeSessionStart: null,
   activeSessionSubject: null,
-  onboardingData: {
-    profile: null,
-    hours: 10,
-    rank: '',
-    date: ''
-  }
+  draggedElement: null
 };
 
 // Data Storage Functions
@@ -111,7 +124,6 @@ function saveToStorage(key, data) {
   try {
     const dataString = JSON.stringify(data);
     console.log(`Saving to storage: ${key}`, data);
-    // Since localStorage might not be available in sandbox, store in memory
     window.appStorage = window.appStorage || {};
     window.appStorage[key] = dataString;
     return true;
@@ -148,7 +160,7 @@ function setTodayDate() {
 
 // Enhanced Onboarding Functions
 function initializeOnboarding() {
-  console.log('🚀 Initializing enhanced onboarding...');
+  console.log('🚀 Initializing enhanced 5-step onboarding...');
   
   // Reset onboarding state
   appState.currentStep = 1;
@@ -156,13 +168,16 @@ function initializeOnboarding() {
   appState.studyHours = 10;
   appState.targetRank = '';
   appState.examDate = '';
+  appState.motivation = '';
   
   // Initialize event listeners
   setupUserTypeSelection();
   setupStudyHoursSlider();
   setupGoalsForm();
+  setupCustomizationForm();
   setupNavigationButtons();
   setupStepIndicators();
+  setupDragAndDrop();
   
   // Update initial state
   updateStepIndicators();
@@ -170,7 +185,7 @@ function initializeOnboarding() {
   updateNavigationButtons();
   updateHoursDisplay();
   
-  // Set minimum exam date to today
+  // Set minimum exam date to tomorrow
   const examDateInput = document.getElementById('examDate');
   if (examDateInput) {
     const tomorrow = new Date();
@@ -178,7 +193,7 @@ function initializeOnboarding() {
     examDateInput.min = tomorrow.toISOString().split('T')[0];
   }
   
-  console.log('✅ Onboarding initialized successfully');
+  console.log('✅ Enhanced onboarding initialized successfully');
 }
 
 function setupStepIndicators() {
@@ -189,18 +204,9 @@ function setupStepIndicators() {
       e.preventDefault();
       const targetStep = index + 1;
       
-      // Only allow clicking on current step or previous steps
-      if (targetStep <= appState.currentStep || targetStep === appState.currentStep + 1) {
-        // If clicking next step, validate current step first
-        if (targetStep === appState.currentStep + 1) {
-          if (validateCurrentStep()) {
-            goToStep(targetStep);
-          } else {
-            showValidationError();
-          }
-        } else {
-          goToStep(targetStep);
-        }
+      // Only allow clicking on completed steps or current step
+      if (targetStep <= appState.currentStep) {
+        goToStep(targetStep);
       }
     });
     
@@ -218,6 +224,8 @@ function setupStepIndicators() {
 function goToStep(targetStep) {
   if (targetStep < 1 || targetStep > appState.maxSteps) return;
   
+  console.log(`Moving from step ${appState.currentStep} to step ${targetStep}`);
+  
   // Hide current step
   const currentStepEl = document.getElementById(`step${appState.currentStep}`);
   if (currentStepEl) {
@@ -227,11 +235,13 @@ function goToStep(targetStep) {
   // Update state
   appState.currentStep = targetStep;
   
-  // Show target step
-  const targetStepEl = document.getElementById(`step${appState.currentStep}`);
-  if (targetStepEl) {
-    targetStepEl.classList.add('active');
-  }
+  // Show target step with a small delay to ensure smooth transition
+  setTimeout(() => {
+    const targetStepEl = document.getElementById(`step${appState.currentStep}`);
+    if (targetStepEl) {
+      targetStepEl.classList.add('active');
+    }
+  }, 50);
   
   // Update UI
   updateStepIndicators();
@@ -239,11 +249,11 @@ function goToStep(targetStep) {
   updateNavigationButtons();
   
   // Update summary if on final step
-  if (appState.currentStep === 4) {
+  if (appState.currentStep === 5) {
     updateSummary();
   }
   
-  console.log(`Moved to step ${appState.currentStep}`);
+  console.log(`Successfully moved to step ${appState.currentStep}`);
 }
 
 function setupUserTypeSelection() {
@@ -253,13 +263,20 @@ function setupUserTypeSelection() {
     card.addEventListener('click', function(e) {
       e.preventDefault();
       
-      // Remove previous selection
-      userTypeCards.forEach(c => c.classList.remove('selected'));
+      console.log('Profile card clicked:', card.dataset.type);
+      
+      // Remove previous selection from all cards
+      userTypeCards.forEach(c => {
+        c.classList.remove('selected');
+        c.style.borderColor = '';
+        c.style.backgroundColor = '';
+        c.style.transform = '';
+        c.style.boxShadow = '';
+      });
       
       // Add selection to clicked card
       card.classList.add('selected');
       appState.userType = card.dataset.type;
-      appState.onboardingData.profile = card.dataset.type;
       
       // Update hours based on profile
       updateHoursForProfile(card.dataset.type);
@@ -289,7 +306,6 @@ function updateHoursForProfile(profileType) {
   
   const suggestedHours = hoursMap[profileType] || 10;
   appState.studyHours = suggestedHours;
-  appState.onboardingData.hours = suggestedHours;
   
   const slider = document.getElementById('studyHours');
   if (slider) {
@@ -308,7 +324,6 @@ function setupStudyHoursSlider() {
   const updateDisplay = () => {
     const hours = parseInt(slider.value);
     appState.studyHours = hours;
-    appState.onboardingData.hours = hours;
     display.textContent = hours;
     
     // Update recommendation based on hours
@@ -339,12 +354,13 @@ function setupStudyHoursSlider() {
 function setupGoalsForm() {
   const rankInput = document.getElementById('targetRank');
   const dateInput = document.getElementById('examDate');
+  const motivationInput = document.getElementById('motivation');
   
   if (rankInput) {
     rankInput.addEventListener('input', function(e) {
       let value = e.target.value.trim();
       appState.targetRank = value;
-      appState.onboardingData.rank = value;
+      console.log('Target rank updated:', value);
       
       // Clear any previous custom validity
       e.target.setCustomValidity('');
@@ -362,6 +378,7 @@ function setupGoalsForm() {
         const rank = parseInt(e.target.value);
         if (rank >= 1 && rank <= 100000) {
           e.target.value = rank; // Format the number
+          appState.targetRank = rank.toString();
         }
       }
     });
@@ -369,30 +386,163 @@ function setupGoalsForm() {
   
   if (dateInput) {
     dateInput.addEventListener('change', function(e) {
-      const selectedDate = new Date(e.target.value);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0); // Reset time to compare dates only
-      selectedDate.setHours(0, 0, 0, 0);
+      appState.examDate = e.target.value;
+      console.log('Exam date updated:', e.target.value);
       
       // Clear any previous custom validity
       e.target.setCustomValidity('');
       
-      if (selectedDate <= today) {
-        e.target.setCustomValidity('Exam date must be in the future');
+      // Simple validation - just check if date is provided
+      if (!e.target.value) {
+        e.target.setCustomValidity('Please select an exam date');
+      } else {
+        // Check if it's a future date
+        const selectedDate = new Date(e.target.value);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        selectedDate.setHours(0, 0, 0, 0);
+        
+        if (selectedDate <= today) {
+          e.target.setCustomValidity('Exam date must be in the future');
+        }
       }
       
-      appState.examDate = e.target.value;
-      appState.onboardingData.date = e.target.value;
       updateNavigationButtons();
     });
     
     // Also handle input event for real-time validation
     dateInput.addEventListener('input', function(e) {
       appState.examDate = e.target.value;
-      appState.onboardingData.date = e.target.value;
+      console.log('Exam date input:', e.target.value);
       updateNavigationButtons();
     });
   }
+  
+  if (motivationInput) {
+    motivationInput.addEventListener('input', function(e) {
+      appState.motivation = e.target.value.trim();
+      // Motivation is optional, so always update buttons
+      updateNavigationButtons();
+    });
+  }
+}
+
+function setupCustomizationForm() {
+  // Plan Duration
+  const durationInputs = document.querySelectorAll('input[name="planDuration"]');
+  durationInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      appState.planDuration = parseInt(this.value);
+      console.log('Plan duration selected:', appState.planDuration);
+    });
+  });
+  
+  // Study Style
+  const styleInputs = document.querySelectorAll('input[name="studyStyle"]');
+  styleInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      appState.studyStyle = this.value;
+      console.log('Study style selected:', appState.studyStyle);
+    });
+  });
+  
+  // Notification Preferences
+  const notificationCheckboxes = [
+    { id: 'notifyStudy', key: 'study' },
+    { id: 'notifyMCQ', key: 'mcq' },
+    { id: 'notifyMock', key: 'mock' },
+    { id: 'notifyProgress', key: 'progress' }
+  ];
+  
+  notificationCheckboxes.forEach(({ id, key }) => {
+    const checkbox = document.getElementById(id);
+    if (checkbox) {
+      checkbox.addEventListener('change', function() {
+        appState.notificationPrefs[key] = this.checked;
+        console.log('Notification preferences updated:', appState.notificationPrefs);
+      });
+    }
+  });
+}
+
+function setupDragAndDrop() {
+  const priorityList = document.getElementById('priorityList');
+  if (!priorityList) return;
+  
+  const items = priorityList.querySelectorAll('.priority-item');
+  
+  items.forEach(item => {
+    item.addEventListener('dragstart', handleDragStart);
+    item.addEventListener('dragenter', handleDragEnter);
+    item.addEventListener('dragover', handleDragOver);
+    item.addEventListener('dragleave', handleDragLeave);
+    item.addEventListener('drop', handleDrop);
+    item.addEventListener('dragend', handleDragEnd);
+  });
+}
+
+function handleDragStart(e) {
+  appState.draggedElement = this;
+  this.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/html', this.outerHTML);
+}
+
+function handleDragEnter(e) {
+  e.preventDefault();
+  this.classList.add('drag-over');
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  return false;
+}
+
+function handleDragLeave(e) {
+  this.classList.remove('drag-over');
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  this.classList.remove('drag-over');
+  
+  if (appState.draggedElement !== this) {
+    const priorityList = document.getElementById('priorityList');
+    const allItems = Array.from(priorityList.querySelectorAll('.priority-item'));
+    const draggedIndex = allItems.indexOf(appState.draggedElement);
+    const targetIndex = allItems.indexOf(this);
+    
+    if (draggedIndex < targetIndex) {
+      priorityList.insertBefore(appState.draggedElement, this.nextSibling);
+    } else {
+      priorityList.insertBefore(appState.draggedElement, this);
+    }
+    
+    // Update subject priority array
+    updateSubjectPriority();
+  }
+  
+  return false;
+}
+
+function handleDragEnd(e) {
+  this.classList.remove('dragging');
+  
+  // Clean up drag over classes
+  const items = document.querySelectorAll('.priority-item');
+  items.forEach(item => item.classList.remove('drag-over'));
+  
+  appState.draggedElement = null;
+}
+
+function updateSubjectPriority() {
+  const priorityList = document.getElementById('priorityList');
+  if (!priorityList) return;
+  
+  const items = priorityList.querySelectorAll('.priority-item');
+  appState.subjectPriority = Array.from(items).map(item => item.dataset.subject);
+  console.log('Updated subject priority:', appState.subjectPriority);
 }
 
 function setupNavigationButtons() {
@@ -403,6 +553,7 @@ function setupNavigationButtons() {
   if (nextBtn) {
     nextBtn.addEventListener('click', function(e) {
       e.preventDefault();
+      console.log('Next button clicked, current step:', appState.currentStep);
       nextStep();
     });
   }
@@ -410,6 +561,7 @@ function setupNavigationButtons() {
   if (prevBtn) {
     prevBtn.addEventListener('click', function(e) {
       e.preventDefault();
+      console.log('Previous button clicked, current step:', appState.currentStep);
       prevStep();
     });
   }
@@ -417,6 +569,7 @@ function setupNavigationButtons() {
   if (completeBtn) {
     completeBtn.addEventListener('click', function(e) {
       e.preventDefault();
+      console.log('Complete button clicked');
       completeOnboarding();
     });
   }
@@ -460,6 +613,12 @@ function updateNavigationButtons() {
   
   // Check if current step is valid
   const canProceed = validateCurrentStep();
+  console.log(`Step ${appState.currentStep} validation result:`, canProceed, {
+    userType: appState.userType,
+    studyHours: appState.studyHours,
+    targetRank: appState.targetRank,
+    examDate: appState.examDate
+  });
   
   // Update button visibility and state
   if (appState.currentStep < appState.maxSteps) {
@@ -480,53 +639,93 @@ function updateNavigationButtons() {
     }
     
     // Update summary on final step
-    if (appState.currentStep === 4) {
+    if (appState.currentStep === 5) {
       updateSummary();
     }
   }
 }
 
 function validateCurrentStep() {
+  let isValid = false;
+  
   switch (appState.currentStep) {
     case 1:
-      return appState.userType !== '';
+      isValid = appState.userType !== '' && appState.userType !== null && appState.userType !== undefined;
+      console.log('Step 1 validation - userType:', appState.userType, 'isValid:', isValid);
+      break;
     case 2:
-      return appState.studyHours > 0;
+      isValid = appState.studyHours > 0;
+      console.log('Step 2 validation - studyHours:', appState.studyHours, 'isValid:', isValid);
+      break;
     case 3:
-      // Get fresh values from inputs
+      // Get fresh values from inputs and validate
       const rankInput = document.getElementById('targetRank');
       const dateInput = document.getElementById('examDate');
       
-      if (rankInput) appState.targetRank = rankInput.value.trim();
-      if (dateInput) appState.examDate = dateInput.value;
+      if (rankInput) {
+        appState.targetRank = rankInput.value.trim();
+      }
+      if (dateInput) {
+        appState.examDate = dateInput.value;
+      }
       
+      // Validate rank
       const rankValid = appState.targetRank !== '' && 
                        !isNaN(appState.targetRank) && 
                        parseInt(appState.targetRank) >= 1 && 
                        parseInt(appState.targetRank) <= 100000;
       
-      const dateValid = appState.examDate !== '';
+      // Validate date
+      const dateValid = appState.examDate !== '' && appState.examDate !== null;
       
+      // Additional date validation - check if it's in the future
+      let futureDateValid = true;
       if (dateValid && appState.examDate) {
-        const selectedDate = new Date(appState.examDate);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        selectedDate.setHours(0, 0, 0, 0);
-        return rankValid && selectedDate > today;
+        try {
+          const selectedDate = new Date(appState.examDate);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          selectedDate.setHours(0, 0, 0, 0);
+          futureDateValid = selectedDate > today;
+        } catch (e) {
+          futureDateValid = false;
+        }
       }
       
-      return rankValid && dateValid;
+      isValid = rankValid && dateValid && futureDateValid;
+      
+      console.log('Step 3 validation - rank:', appState.targetRank, 'rankValid:', rankValid, 
+                  'date:', appState.examDate, 'dateValid:', dateValid, 'futureDateValid:', futureDateValid, 
+                  'overall isValid:', isValid);
+      break;
     case 4:
-      return true; // Summary step is always valid if we reached it
+      // Customization step is always valid (all options have defaults)
+      isValid = true;
+      console.log('Step 4 validation - always valid');
+      break;
+    case 5:
+      // Summary step is always valid if we reached it
+      isValid = true;
+      console.log('Step 5 validation - always valid');
+      break;
     default:
-      return false;
+      isValid = false;
+      console.log('Unknown step validation');
   }
+  
+  return isValid;
 }
 
 function nextStep() {
-  if (appState.currentStep >= appState.maxSteps) return;
+  if (appState.currentStep >= appState.maxSteps) {
+    console.log('Already at max step:', appState.maxSteps);
+    return;
+  }
   
-  if (!validateCurrentStep()) {
+  const isValid = validateCurrentStep();
+  console.log(`Attempting to move from step ${appState.currentStep} to ${appState.currentStep + 1}, valid:`, isValid);
+  
+  if (!isValid) {
     showValidationError();
     return;
   }
@@ -535,7 +734,11 @@ function nextStep() {
 }
 
 function prevStep() {
-  if (appState.currentStep <= 1) return;
+  if (appState.currentStep <= 1) {
+    console.log('Already at first step');
+    return;
+  }
+  
   goToStep(appState.currentStep - 1);
 }
 
@@ -549,20 +752,28 @@ function showValidationError() {
       message = 'Please set your daily study hours.';
       break;
     case 3:
-      if (!appState.targetRank || isNaN(appState.targetRank)) {
-        message = 'Please enter a valid target rank (1-100,000).';
-      } else if (parseInt(appState.targetRank) < 1 || parseInt(appState.targetRank) > 100000) {
+      if (!appState.targetRank || appState.targetRank === '') {
+        message = 'Please enter your target rank.';
+      } else if (isNaN(appState.targetRank) || parseInt(appState.targetRank) < 1 || parseInt(appState.targetRank) > 100000) {
         message = 'Target rank must be between 1 and 100,000.';
-      } else if (!appState.examDate) {
+      } else if (!appState.examDate || appState.examDate === '') {
         message = 'Please select your exam date.';
       } else {
-        const selectedDate = new Date(appState.examDate);
-        const today = new Date();
-        if (selectedDate <= today) {
-          message = 'Please select a future date for your exam.';
+        try {
+          const selectedDate = new Date(appState.examDate);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          selectedDate.setHours(0, 0, 0, 0);
+          if (selectedDate <= today) {
+            message = 'Please select a future date for your exam.';
+          }
+        } catch (e) {
+          message = 'Please select a valid exam date.';
         }
       }
       break;
+    default:
+      message = 'Please complete all required fields.';
   }
   showMessage(message, 'error');
 }
@@ -575,14 +786,26 @@ function updateSummary() {
     'part-time': 'Part-Time Preparation'
   };
   
+  const styleNames = {
+    'balanced': 'Balanced (Theory + MCQs)',
+    'mcq-focused': 'MCQ-Focused',
+    'theory-heavy': 'Theory-Heavy'
+  };
+  
   document.getElementById('summaryProfile').textContent = profileNames[appState.userType] || 'Not Selected';
   document.getElementById('summaryHours').textContent = `${appState.studyHours} hours/day`;
+  document.getElementById('summaryDuration').textContent = `${appState.planDuration} months`;
   document.getElementById('summaryRank').textContent = appState.targetRank || 'Not Set';
+  document.getElementById('summaryStyle').textContent = styleNames[appState.studyStyle] || 'Balanced';
   
   if (appState.examDate) {
-    const examDate = new Date(appState.examDate);
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById('summaryDate').textContent = examDate.toLocaleDateString('en-US', options);
+    try {
+      const examDate = new Date(appState.examDate);
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('summaryDate').textContent = examDate.toLocaleDateString('en-US', options);
+    } catch (e) {
+      document.getElementById('summaryDate').textContent = appState.examDate;
+    }
   } else {
     document.getElementById('summaryDate').textContent = 'Not Set';
   }
@@ -605,7 +828,12 @@ function completeOnboarding() {
     userType: appState.userType,
     studyHours: appState.studyHours,
     targetRank: appState.targetRank,
-    examDate: appState.examDate
+    examDate: appState.examDate,
+    motivation: appState.motivation,
+    planDuration: appState.planDuration,
+    studyStyle: appState.studyStyle,
+    notificationPrefs: appState.notificationPrefs,
+    subjectPriority: appState.subjectPriority
   });
   
   // Save user preferences
@@ -615,6 +843,11 @@ function completeOnboarding() {
     studyHours: appState.studyHours,
     targetRank: appState.targetRank,
     examDate: appState.examDate,
+    motivation: appState.motivation,
+    planDuration: appState.planDuration,
+    studyStyle: appState.studyStyle,
+    notificationPrefs: appState.notificationPrefs,
+    subjectPriority: appState.subjectPriority,
     startDate: new Date().toISOString(),
     onboardingComplete: true
   };
@@ -1343,8 +1576,7 @@ function createMonthCard(month, monthNumber) {
                      (userData.preferences?.userType === 'intensive') ? 'intensive' : 
                      (userData.preferences?.userType === 'working') ? 'working' : 'fullTime';
   
-  const prepLevelKey = (userData.preferences?.userType === 'working') ? 'working' : 
-                      (userData.preferences?.prepLevel || 'beginner');
+  const prepLevelKey = (userData.preferences?.userType === 'working') ? 'working' : 'beginner';
   
   card.innerHTML = `
     <div class="month-header">
@@ -1663,89 +1895,6 @@ function populateSettingsForm() {
 }
 
 // Global Functions for HTML
-function startQuickSession() {
-  showModal('manualTimeModal');
-}
-
-function quickMCQEntry() {
-  const mcqNav = document.querySelector('[data-section="mcq"]');
-  if (mcqNav) {
-    mcqNav.click();
-  }
-}
-
-function startStudySession() {
-  const subject = document.getElementById('sessionSubject').value;
-  if (!subject) {
-    showMessage('Please select a subject first.', 'error');
-    return;
-  }
-  
-  appState.activeSessionSubject = subject;
-  appState.activeSessionStart = new Date();
-  
-  // Update UI
-  document.getElementById('startSessionBtn').classList.add('hidden');
-  document.getElementById('stopSessionBtn').classList.remove('hidden');
-  document.getElementById('activeSession').classList.remove('hidden');
-  document.getElementById('activeSubject').textContent = subject;
-  
-  // Start timer
-  appState.activeSessionTimer = setInterval(updateSessionTimer, 1000);
-  updateSessionTimer();
-  
-  showMessage(`📚 Study session started for ${subject}!`, 'success');
-}
-
-function stopStudySession() {
-  if (!appState.activeSessionStart || !appState.activeSessionSubject) return;
-  
-  const endTime = new Date();
-  const duration = Math.floor((endTime - appState.activeSessionStart) / 1000 / 60); // in minutes
-  
-  if (duration < 1) {
-    showMessage('Session must be at least 1 minute to be logged.', 'error');
-    resetSession();
-    return;
-  }
-  
-  // Log the session
-  const session = {
-    id: Date.now(),
-    subject: appState.activeSessionSubject,
-    duration,
-    date: new Date().toISOString().split('T')[0],
-    timestamp: new Date().toISOString()
-  };
-  
-  userData.studySessions.push(session);
-  userData.totalStudyHours += duration / 60;
-  
-  // Update subject progress
-  if (!userData.subjectProgress[session.subject]) {
-    userData.subjectProgress[session.subject] = {
-      progress: 0,
-      hoursStudied: 0,
-      mcqsCompleted: 0,
-      accuracy: 0,
-      status: 'Not Started'
-    };
-  }
-  
-  userData.subjectProgress[session.subject].hoursStudied += duration / 60;
-  userData.subjectProgress[session.subject].status = 'In Progress';
-  
-  // Update study streak
-  updateStudyStreak(session.date);
-  
-  saveToStorage('neetPgUserData', userData);
-  
-  showMessage(`✅ Study session completed! You studied ${session.subject} for ${duration} minutes.`, 'success');
-  
-  resetSession();
-  updateDashboard();
-}
-
 function closeSettings() {
   hideModal('settingsModal');
 }
@@ -1773,7 +1922,6 @@ function resetToDefaults() {
     ...userData.preferences,
     userType: 'full-time',
     studyHours: 10,
-    prepLevel: 'beginner',
     targetRank: '1000',
     examDate: ''
   };
@@ -1811,7 +1959,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 100);
   } else {
     // Show onboarding
-    console.log('🔄 Starting onboarding flow...');
+    console.log('🔄 Starting enhanced 5-step onboarding flow...');
     initializeOnboarding();
   }
   

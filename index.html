@@ -32,7 +32,11 @@
                 </div>
                 <div class="step-indicator" data-step="4">
                     <span class="step-number">4</span>
-                    <span class="step-text">Summary</span>
+                    <span class="step-text">Customize</span>
+                </div>
+                <div class="step-indicator" data-step="5">
+                    <span class="step-number">5</span>
+                    <span class="step-text">Review</span>
                 </div>
             </div>
             
@@ -116,37 +120,217 @@
                             <input type="date" id="examDate" class="form-control">
                             <div class="input-hint">Select your NEET PG exam date</div>
                         </div>
+                        <div class="form-group">
+                            <label for="motivation" class="form-label">
+                                <span class="label-icon">💭</span>
+                                Motivation (Optional)
+                            </label>
+                            <textarea id="motivation" class="form-control" rows="3" placeholder="What motivates you to achieve your goal?"></textarea>
+                            <div class="input-hint">Optional: Share what drives your preparation</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Step 4: Summary -->
+                <!-- Step 4: Customization -->
                 <div id="step4" class="onboarding-step">
-                    <h2>Setup Complete!</h2>
-                    <p>Review your configuration and start your NEET PG journey</p>
-                    <div class="setup-summary">
-                        <div class="summary-card">
-                            <h3>Your Study Plan</h3>
-                            <div class="summary-item">
-                                <span class="summary-label">Profile:</span>
-                                <span class="summary-value" id="summaryProfile">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span class="summary-label">Daily Hours:</span>
-                                <span class="summary-value" id="summaryHours">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span class="summary-label">Target Rank:</span>
-                                <span class="summary-value" id="summaryRank">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span class="summary-label">Exam Date:</span>
-                                <span class="summary-value" id="summaryDate">-</span>
+                    <h2>Customize Your Study Plan</h2>
+                    <p>Personalize your preparation approach and preferences</p>
+                    <div class="customization-form">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="label-icon">⏳</span>
+                                Plan Duration
+                            </label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="planDuration" value="6" id="duration6">
+                                    <span class="radio-custom"></span>
+                                    <span>6 Months (Intensive)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="planDuration" value="9" id="duration9" checked>
+                                    <span class="radio-custom"></span>
+                                    <span>9 Months (Recommended)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="planDuration" value="12" id="duration12">
+                                    <span class="radio-custom"></span>
+                                    <span>12 Months (Comprehensive)</span>
+                                </label>
                             </div>
                         </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="label-icon">📖</span>
+                                Study Style
+                            </label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="studyStyle" value="balanced" id="styleBalanced" checked>
+                                    <span class="radio-custom"></span>
+                                    <span>Balanced (Theory + MCQs)</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="studyStyle" value="mcq-focused" id="styleMCQ">
+                                    <span class="radio-custom"></span>
+                                    <span>MCQ-Focused</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="studyStyle" value="theory-heavy" id="styleTheory">
+                                    <span class="radio-custom"></span>
+                                    <span>Theory-Heavy</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="label-icon">🔔</span>
+                                Notification Preferences
+                            </label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="notifyStudy" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span>Daily study reminders</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="notifyMCQ" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span>MCQ practice alerts</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="notifyMock">
+                                    <span class="checkbox-custom"></span>
+                                    <span>Mock test reminders</span>
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="notifyProgress" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span>Weekly progress updates</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="label-icon">📊</span>
+                                Subject Priority Order
+                            </label>
+                            <div class="subject-priority-container">
+                                <div class="priority-instruction">Drag and drop to reorder subjects by priority</div>
+                                <div class="priority-list" id="priorityList">
+                                    <div class="priority-item" data-subject="General Medicine" draggable="true">
+                                        <span class="drag-handle">≡</span>
+                                        <span>General Medicine</span>
+                                        <span class="priority-badge">Very High</span>
+                                    </div>
+                                    <div class="priority-item" data-subject="Surgery" draggable="true">
+                                        <span class="drag-handle">≡</span>
+                                        <span>Surgery</span>
+                                        <span class="priority-badge">Very High</span>
+                                    </div>
+                                    <div class="priority-item" data-subject="Pathology" draggable="true">
+                                        <span class="drag-handle">≡</span>
+                                        <span>Pathology</span>
+                                        <span class="priority-badge">Very High</span>
+                                    </div>
+                                    <div class="priority-item" data-subject="Pharmacology" draggable="true">
+                                        <span class="drag-handle">≡</span>
+                                        <span>Pharmacology</span>
+                                        <span class="priority-badge">High</span>
+                                    </div>
+                                    <div class="priority-item" data-subject="OBGYN" draggable="true">
+                                        <span class="drag-handle">≡</span>
+                                        <span>OBGYN</span>
+                                        <span class="priority-badge">High</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Review & Summary -->
+                <div id="step5" class="onboarding-step">
+                    <h2>Review Your Setup</h2>
+                    <p>Confirm your personalized study plan configuration</p>
+                    <div class="setup-summary">
+                        <div class="summary-card">
+                            <h3>Your Personalized Study Plan</h3>
+                            <div class="summary-grid">
+                                <div class="summary-section">
+                                    <h4>Profile & Schedule</h4>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Profile:</span>
+                                        <span class="summary-value" id="summaryProfile">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Daily Hours:</span>
+                                        <span class="summary-value" id="summaryHours">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Plan Duration:</span>
+                                        <span class="summary-value" id="summaryDuration">-</span>
+                                    </div>
+                                </div>
+                                <div class="summary-section">
+                                    <h4>Goals & Preferences</h4>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Target Rank:</span>
+                                        <span class="summary-value" id="summaryRank">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Exam Date:</span>
+                                        <span class="summary-value" id="summaryDate">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Study Style:</span>
+                                        <span class="summary-value" id="summaryStyle">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="features-preview">
+                            <h4>🚀 Enhanced Features Awaiting You</h4>
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <span class="feature-icon">📊</span>
+                                    <div>
+                                        <strong>Analytics Dashboard</strong>
+                                        <p>Track progress with detailed insights</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="feature-icon">🧠</span>
+                                    <div>
+                                        <strong>Mock Test Simulator</strong>
+                                        <p>Practice with realistic exam simulations</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="feature-icon">📝</span>
+                                    <div>
+                                        <strong>Session Notes</strong>
+                                        <p>Keep track of important insights</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <span class="feature-icon">📱</span>
+                                    <div>
+                                        <strong>Offline Mode</strong>
+                                        <p>Study anywhere, anytime</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <div class="success-message">
                             <div class="success-icon">✅</div>
                             <h4>Ready to Begin!</h4>
-                            <p>Your personalized study plan is configured and ready to help you achieve your NEET PG goals.</p>
+                            <p>Your personalized NEET PG study plan is configured and ready to help you achieve your goals.</p>
                         </div>
                     </div>
                 </div>
@@ -163,13 +347,14 @@
                         <div class="progress-dot"></div>
                         <div class="progress-dot"></div>
                         <div class="progress-dot"></div>
+                        <div class="progress-dot"></div>
                     </div>
                 </div>
                 <button id="nextBtn" class="btn btn--primary" disabled>
                     <span>Next →</span>
                 </button>
                 <button id="completeBtn" class="btn btn--primary" style="display: none;" disabled>
-                    <span>🚀 Start My Journey</span>
+                    <span>🚀 Start My Enhanced Journey</span>
                 </button>
             </div>
         </div>
